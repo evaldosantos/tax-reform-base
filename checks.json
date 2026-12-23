@@ -1,9 +1,9 @@
 {
   "ec-132-2023": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-23T19:10:14.610Z",
+    "checked_at": "2026-12-23T19:30:04.675Z",
     "changed_at": "2026-12-23T19:10:14.610Z",
-    "awaiting_review": 23,
+    "awaiting_review": 0,
     "articles": 23,
     "annexes": 0,
     "tables": 0,
@@ -15,9 +15,9 @@
   },
   "lc-214-2025": {
     "status": "amended, awaiting consolidation",
-    "checked_at": "2026-12-23T19:10:24.360Z",
+    "checked_at": "2026-12-23T19:30:12.358Z",
     "changed_at": "2026-12-23T19:10:24.360Z",
-    "awaiting_review": 603,
+    "awaiting_review": 0,
     "articles": 580,
     "annexes": 23,
     "tables": 61,
@@ -34,9 +34,9 @@
   },
   "lc-227-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-23T19:10:27.249Z",
+    "checked_at": "2026-12-23T19:30:14.676Z",
     "changed_at": "2026-12-23T19:10:27.249Z",
-    "awaiting_review": 182,
+    "awaiting_review": 0,
     "articles": 182,
     "annexes": 0,
     "tables": 9,
@@ -48,9 +48,9 @@
   },
   "lc-235-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-23T19:10:27.941Z",
+    "checked_at": "2026-12-23T19:30:20.359Z",
     "changed_at": "2026-12-23T19:10:27.941Z",
-    "awaiting_review": 17,
+    "awaiting_review": 0,
     "articles": 17,
     "annexes": 0,
     "tables": 0,
@@ -64,9 +64,9 @@
   },
   "lc-242-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-23T19:10:28.120Z",
+    "checked_at": "2026-12-23T19:30:20.892Z",
     "changed_at": "2026-12-23T19:10:28.121Z",
-    "awaiting_review": 8,
+    "awaiting_review": 0,
     "articles": 8,
     "annexes": 0,
     "tables": 0,
@@ -78,9 +78,9 @@
   },
   "decreto-12955-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-23T19:10:33.456Z",
+    "checked_at": "2026-12-23T19:30:25.054Z",
     "changed_at": "2026-12-23T19:10:33.456Z",
-    "awaiting_review": 638,
+    "awaiting_review": 0,
     "articles": 633,
     "annexes": 5,
     "tables": 9,
@@ -96,9 +96,9 @@
   },
   "decreto-13075-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-23T19:10:34.331Z",
+    "checked_at": "2026-12-23T19:30:25.728Z",
     "changed_at": "2026-12-23T19:10:34.331Z",
-    "awaiting_review": 2,
+    "awaiting_review": 0,
     "articles": 2,
     "annexes": 0,
     "tables": 0,
@@ -110,9 +110,9 @@
   },
   "decreto-13194-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-23T19:10:35.880Z",
+    "checked_at": "2026-12-23T19:30:26.020Z",
     "changed_at": "2026-12-23T19:10:35.880Z",
-    "awaiting_review": 3,
+    "awaiting_review": 0,
     "articles": 3,
     "annexes": 0,
     "tables": 0,
@@ -124,9 +124,9 @@
   },
   "mp-1399-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-23T19:10:38.370Z",
+    "checked_at": "2026-12-23T19:30:26.450Z",
     "changed_at": "2026-12-23T19:10:38.370Z",
-    "awaiting_review": 25,
+    "awaiting_review": 0,
     "articles": 19,
     "annexes": 6,
     "tables": 14,
@@ -138,9 +138,9 @@
   },
   "lc-123-2006": {
     "status": "amended, awaiting consolidation",
-    "checked_at": "2026-12-23T19:10:41.807Z",
+    "checked_at": "2026-12-23T19:30:28.466Z",
     "changed_at": "2026-12-23T19:10:41.807Z",
-    "awaiting_review": 140,
+    "awaiting_review": 0,
     "articles": 134,
     "annexes": 6,
     "tables": 0,
@@ -165,8 +165,8 @@
     "not_in_map": []
   },
   "cgibs-regulations": {
-    "checked_at": "2026-12-23T19:10:50.171Z",
-    "awaiting_review": 629,
+    "checked_at": "2026-12-23T19:30:31.205Z",
+    "awaiting_review": 0,
     "acts": {
       "resolucao-cgibs-6-2026": {
         "name": "RESOLUÇÃO CGIBS Nº 6, DE 30 DE ABRIL DE 2026",
@@ -199,8 +199,8 @@
     }
   },
   "cgibs-joint-acts": {
-    "checked_at": "2026-12-23T19:11:05.767Z",
-    "awaiting_review": 333,
+    "checked_at": "2026-12-23T19:30:31.353Z",
+    "awaiting_review": 0,
     "acts": {
       "ato-conjunto-rfb-cgibs-1-2025": {
         "name": "ATO CONJUNTO RFB/CGIBS Nº 1, DE 22 DE DEZEMBRO DE 2025",
@@ -386,8 +386,8 @@
     }
   },
   "cgibs-technical-acts": {
-    "checked_at": "2026-12-23T19:11:23.796Z",
-    "awaiting_review": 80,
+    "checked_at": "2026-12-23T19:30:31.499Z",
+    "awaiting_review": 0,
     "acts": {
       "ato-tecnico-conjunto-rfb-cgibs-1-2026": {
         "name": "ATO TÉCNICO CONJUNTO RFB/CGIBS Nº 1, DE 31 DE JULHO DE 2026",
@@ -544,8 +544,8 @@
     }
   },
   "cgibs-joint-ordinances": {
-    "checked_at": "2026-12-23T19:11:26.666Z",
-    "awaiting_review": 20,
+    "checked_at": "2026-12-23T19:30:31.645Z",
+    "awaiting_review": 0,
     "acts": {
       "portaria-conjunta-mf-cgibs-7-2026": {
         "name": "PORTARIA CONJUNTA MF/CGIBS Nº 7, DE 30 DE ABRIL DE 2026",
@@ -566,7 +566,7 @@
     }
   },
   "news-cgibs": {
-    "checked_at": "2026-12-23T19:11:26.845Z",
+    "checked_at": "2026-12-23T19:30:31.791Z",
     "seen": [
       "https://cgibs.gov.br/mni",
       "https://cgibs.gov.br/comite-gestor-do-ibs-publica-portaria-e-instala-comissao-de-etica-formada-por-conselheiros",
@@ -576,9 +576,9 @@
   },
   "lc-239-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-23T19:10:28.301Z",
+    "checked_at": "2026-12-23T19:30:21.035Z",
     "changed_at": "2026-12-23T19:10:28.301Z",
-    "awaiting_review": 15,
+    "awaiting_review": 0,
     "articles": 15,
     "annexes": 0,
     "tables": 0,
@@ -590,9 +590,9 @@
   },
   "decreto-13133-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-23T19:10:36.741Z",
+    "checked_at": "2026-12-23T19:30:26.157Z",
     "changed_at": "2026-12-23T19:10:36.741Z",
-    "awaiting_review": 4,
+    "awaiting_review": 0,
     "articles": 4,
     "annexes": 0,
     "tables": 0,
@@ -604,9 +604,9 @@
   },
   "lc-216-2025": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-23T19:10:42.671Z",
+    "checked_at": "2026-12-23T19:30:28.603Z",
     "changed_at": "2026-12-23T19:10:42.671Z",
-    "awaiting_review": 8,
+    "awaiting_review": 0,
     "articles": 8,
     "annexes": 0,
     "tables": 0,
@@ -618,9 +618,9 @@
   },
   "lc-238-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-23T19:10:43.368Z",
+    "checked_at": "2026-12-23T19:30:28.740Z",
     "changed_at": "2026-12-23T19:10:43.369Z",
-    "awaiting_review": 10,
+    "awaiting_review": 0,
     "articles": 10,
     "annexes": 0,
     "tables": 0,
@@ -936,10 +936,163 @@
       },
       "2026-12-23": {
         "editions": 2,
-        "articles": 982,
+        "articles": 995,
         "matched": 0
       }
     },
-    "checked_at": "2026-12-23T19:12:40.368Z"
+    "checked_at": "2026-12-23T19:30:41.050Z"
+  },
+  "lc-87-1996": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T19:30:29.164Z",
+    "changed_at": "2026-12-23T19:30:29.164Z",
+    "awaiting_review": 40,
+    "articles": 40,
+    "annexes": 0,
+    "tables": 0,
+    "repealed": 0,
+    "warnings": [],
+    "pending": [],
+    "amended_by": [
+      "Lei Complementar nº 194/2022",
+      "Lei Complementar nº 190/2022",
+      "Lei Complementar nº 204/2023",
+      "Lei Complementar nº 227/2026",
+      "Lei Complementar nº 120/2005",
+      "Lei Complementar nº 214/2025",
+      "Lei Complementar nº 201/2023",
+      "Lei Complementar nº 171/2019"
+    ],
+    "not_in_map": [
+      "Lei Complementar nº 204/2023",
+      "Lei Complementar nº 201/2023"
+    ]
+  },
+  "lc-116-2003": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T19:30:29.319Z",
+    "changed_at": "2026-12-23T19:30:29.319Z",
+    "awaiting_review": 13,
+    "articles": 12,
+    "annexes": 1,
+    "tables": 0,
+    "repealed": 0,
+    "warnings": [],
+    "pending": [],
+    "amended_by": [
+      "Lei Complementar nº 157/2016",
+      "Lei Complementar nº 218/2025",
+      "Lei Complementar nº 175/2020",
+      "Lei Complementar nº 183/2021",
+      "Lei Complementar nº 214/2025"
+    ],
+    "not_in_map": [
+      "Lei Complementar nº 218/2025"
+    ]
+  },
+  "lei-10637-2002": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T19:30:29.618Z",
+    "changed_at": "2026-12-23T19:30:29.618Z",
+    "awaiting_review": 67,
+    "articles": 67,
+    "annexes": 0,
+    "tables": 0,
+    "repealed": 9,
+    "warnings": [
+      "articles: jump from 5 to 7",
+      "articles: jump from 62 to 64",
+      "articles not found: 6, 63"
+    ],
+    "pending": [],
+    "amended_by": [
+      "Lei nº 12.973/2014",
+      "Lei nº 11.727/2008",
+      "Lei nº 11.945/2009",
+      "Lei nº 14.789/2023",
+      "Lei nº 14.592/2023",
+      "Lei nº 10.865/2004",
+      "Lei nº 10.925/2004",
+      "Lei nº 13.097/2015",
+      "Lei Complementar nº 214/2025",
+      "Lei nº 11.488/2007",
+      "Lei nº 10.996/2004",
+      "Lei nº 11.787/2008",
+      "Lei nº 11.196/2005",
+      "Lei nº 11.898/2009",
+      "Lei nº 11.307/2006",
+      "Lei nº 14.967/2024",
+      "Lei nº 12.693/2012",
+      "Lei nº 13.043/2014",
+      "Lei nº 11.933/2009",
+      "Lei nº 13.969/2019",
+      "Lei nº 12.715/2012",
+      "Lei nº 12.712/2012",
+      "Lei Complementar nº 225/2026",
+      "Lei nº 14.596/2023",
+      "Lei nº 10.828/2003"
+    ],
+    "not_in_map": [
+      "Lei nº 14.789/2023",
+      "Lei nº 14.592/2023",
+      "Lei nº 14.967/2024",
+      "Lei Complementar nº 225/2026",
+      "Lei nº 14.596/2023"
+    ]
+  },
+  "lei-10833-2003": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T19:30:30.348Z",
+    "changed_at": "2026-12-23T19:30:30.348Z",
+    "awaiting_review": 114,
+    "articles": 114,
+    "annexes": 0,
+    "tables": 0,
+    "repealed": 29,
+    "warnings": [
+      "articles: jump from 83 to 85",
+      "articles not found: 84"
+    ],
+    "pending": [],
+    "amended_by": [
+      "Lei nº 12.973/2014",
+      "Lei nº 11.727/2008",
+      "Lei nº 11.945/2009",
+      "Lei nº 14.789/2023",
+      "Lei nº 14.592/2023",
+      "Lei nº 10.865/2004",
+      "Lei nº 10.925/2004",
+      "Lei nº 13.097/2015",
+      "Lei Complementar nº 214/2025",
+      "Lei nº 11.196/2005",
+      "Lei nº 10.996/2004",
+      "Lei nº 11.488/2007",
+      "Lei nº 11.898/2009",
+      "Lei nº 12.507/2011",
+      "Lei nº 14.440/2022",
+      "Lei nº 11.051/2004",
+      "Lei nº 14.967/2024",
+      "Lei nº 13.043/2014",
+      "Lei nº 12.766/2012",
+      "Lei nº 11.933/2007",
+      "Lei nº 13.670/2018",
+      "Lei nº 13.137/2015",
+      "Lei nº 12.350/2010",
+      "Lei nº 14.596/2023",
+      "Lei Complementar nº 216/2025",
+      "Lei nº 14.368/2022",
+      "Lei nº 12.767/2021",
+      "Lei nº 12.844/2013",
+      "Lei nº 11.452/2007",
+      "Lei nº 14.651/2023",
+      "Lei nº 12.111/2009"
+    ],
+    "not_in_map": [
+      "Lei nº 14.789/2023",
+      "Lei nº 14.592/2023",
+      "Lei nº 14.967/2024",
+      "Lei nº 14.596/2023",
+      "Lei nº 14.651/2023"
+    ]
   }
 }
