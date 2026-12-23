@@ -1,0 +1,75 @@
+name: Update base
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+    - cron: "47 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      local:
+        description: Fetch Ceará and the Fortaleza metropolitan area
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-base
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+      - name: Download and convert
+        id: fetch
+        continue-on-error: true
+        run: |
+          if [ "${{ github.event.schedule }}" = "47 9 * * 1" ] || [ "${{ inputs.local }}" = "true" ]; then
+            status=0
+            npm run update -- --group ceara || status=1
+            npm run update -- --group rmf || status=1
+            exit $status
+          fi
+          npm run update
+
+      - name: Read the official gazette
+        id: dou
+        continue-on-error: true
+        env:
+          INLABS_EMAIL: ${{ secrets.INLABS_EMAIL }}
+          INLABS_PASSWORD: ${{ secrets.INLABS_PASSWORD }}
+        run: npm run dou
+
+      - name: Record the check
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add checks.json updates
+          git diff --cached --quiet || (git commit -m "Check of $(date -u +%F)" && git push)
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1
+        with:
+          branch: update/base
+          commit-message: Update law texts
+          title: Update law texts
+          body: Compare the diff with the official source before approving.
+          add-paths: base
+          delete-branch: true
+
+      - name: Report failure
+        if: steps.fetch.outcome == 'failure' || steps.dou.outcome == 'failure'
+        run: |
+          echo "::error::At least one source was not checked. See the previous steps."
+          exit 1

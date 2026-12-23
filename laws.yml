@@ -1,0 +1,115 @@
+laws:
+  - id: ec-132-2023
+    name: Emenda Constitucional nº 132/2023
+    role: Creates IBS, CBS and the Selective Tax and sets the transition
+    url: https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm
+    expects: EMENDA CONSTITUCIONAL Nº 132
+
+  - id: lc-214-2025
+    name: Lei Complementar nº 214/2025
+    role: General law on IBS, CBS and the Selective Tax
+    url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm
+    expects: LEI COMPLEMENTAR Nº 214
+
+  - id: lc-227-2026
+    name: Lei Complementar nº 227/2026
+    role: IBS Steering Committee and administrative proceedings; amends LC 214
+    url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm
+    expects: LEI COMPLEMENTAR Nº 227
+    amends: [lc-214-2025]
+
+  - id: lc-235-2026
+    name: Lei Complementar nº 235/2026
+    role: Amends two points of LC 214 (exporters, art. 82; fuels, art. 174)
+    url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp235.htm
+    expects: LEI COMPLEMENTAR Nº 235
+    amends: [lc-214-2025]
+
+  - id: lc-242-2026
+    name: Lei Complementar nº 242/2026
+    role: Amends LC 214 (air transport, solid waste), effective 2027-01-01
+    url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp242.htm
+    expects: LEI COMPLEMENTAR Nº 242
+    amends: [lc-214-2025]
+
+  - id: decreto-12955-2026
+    name: Decreto nº 12.955/2026
+    role: CBS regulation
+    url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm
+    expects: DECRETO Nº 12.955
+
+  - id: decreto-13075-2026
+    name: Decreto nº 13.075/2026
+    role: Amends the CBS regulation
+    url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13075.htm
+    expects: DECRETO Nº 13.075
+    amends: [decreto-12955-2026]
+
+  - id: decreto-13194-2026
+    name: Decreto nº 13.194/2026
+    role: Amends the CBS regulation
+    url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13194.htm
+    expects: DECRETO Nº 13.194
+    amends: [decreto-12955-2026]
+
+  - id: mp-1399-2026
+    name: Medida Provisória nº 1.399/2026
+    role: Selective Tax rates for 2027 (must be converted into law)
+    url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1399.htm
+    expects: MEDIDA PROVISÓRIA Nº 1.399
+
+  - id: lc-123-2006
+    name: Lei Complementar nº 123/2006
+    role: Micro and small business statute (Simples Nacional)
+    url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm
+    expects: LEI COMPLEMENTAR Nº 123
+
+  - id: senado-61-2026
+    name: Resolução do Senado Federal nº 61/2026
+    role: "CBS reference rate for 2027 (10.5%)"
+    url: https://www.in.gov.br/
+    auto: false
+
+  - id: cgsn-140-2018
+    name: Resolução CGSN nº 140/2018
+    role: Simples Nacional regulation. The Receita page only opens in a browser
+    url: "https://normasinternet2.receita.fazenda.gov.br/#/consulta/externa/92278"
+    auto: false
+
+  - id: nt-2025-002
+    name: Nota Técnica 2025.002 and cClassTrib table
+    role: IBS and CBS fields in the NF-e. The address changes with each version
+    url: https://www.nfe.fazenda.gov.br/
+    auto: false
+
+collections:
+  - id: cgibs-regulations
+    name: IBS regulation and amendments
+    url: https://cgibs.gov.br/regulamentos
+  - id: cgibs-joint-acts
+    name: Joint Acts RFB/CGIBS
+    url: https://cgibs.gov.br/atos-conjuntos
+  - id: cgibs-technical-acts
+    name: Joint Technical Acts
+    url: https://cgibs.gov.br/atos-tecnicos-conjuntos
+  - id: cgibs-joint-ordinances
+    name: Joint Ordinances
+    url: https://cgibs.gov.br/portarias-conjuntas
+
+news:
+  - id: cgibs
+    name: IBS Steering Committee
+    url: https://cgibs.gov.br/inicial
+
+dou:
+  sections: [DO1, DO1E]
+  terms:
+    - Lei Complementar nº 214, de 16 de janeiro de 2025
+    - Decreto nº 12.955, de 29 de abril de 2026
+    - Resolução CGIBS
+    - RFB/CGIBS
+    - Comitê Gestor do Imposto sobre Bens e Serviços
+    - Contribuição Social sobre Bens e Serviços
+    - Imposto sobre Bens e Serviços
+    - Imposto Seletivo
+    - Resolução CGSN

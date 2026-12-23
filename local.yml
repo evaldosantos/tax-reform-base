@@ -1,0 +1,191 @@
+laws:
+  - id: ceara/icms-lei-18665-2023
+    name: Lei nº 18.665/2023 (Ceará ICMS)
+    applies_to: State of Ceará
+    url: https://sefazlegis.sefaz.ce.gov.br/api/openFile?id=a131b7f7-c712-47a5-843f-57a37b11d319
+    expects: "18.665"
+
+  - id: ceara/icms-regulation-book-1
+    name: Decreto nº 33.327/2019 (ICMS regulation, Book I)
+    applies_to: State of Ceará
+    url: https://sefazlegis.sefaz.ce.gov.br/api/openFile?id=6e01bfd1-bbd2-49d3-bc27-0d44b5147803
+    expects: "33.327"
+    warning: "May include earlier wording inside the article, after \"Redação original\". The text before it is the one in force."
+
+  - id: ceara/icms-regulation-book-2
+    name: Decreto nº 35.061/2022 (ICMS regulation, Book II)
+    applies_to: State of Ceará
+    url: https://sefazlegis.sefaz.ce.gov.br/
+    auto: false
+
+  - id: ceara/icms-regulation-book-4
+    name: Decreto nº 34.605/2022 (ICMS regulation, Book IV)
+    applies_to: State of Ceará
+    url: https://sefazlegis.sefaz.ce.gov.br/api/openFile?id=fa9845e6-0f85-47df-80c8-0bbe6b95327b
+    expects: "34.605"
+    warning: "May include earlier wording inside the article, after \"Redação original\". The text before it is the one in force."
+
+  - id: ceara/icms-apparel-decreto-34256-2021
+    name: Decreto nº 34.256/2021 (ICMS net tax burden for apparel)
+    applies_to: State of Ceará
+    url: https://sefazlegis.sefaz.ce.gov.br/
+    auto: false
+
+  - id: ceara/fdi-lei-10367-1979
+    name: Lei nº 10.367/1979 (creates the FDI)
+    applies_to: State of Ceará
+    url: https://www2.al.ce.gov.br/legislativo/legislacao5/leis79/10367.htm
+    expects: "10.367"
+    warning: The page repeats old and new wording of the same provision. Check which one is in force.
+
+  - id: ceara/fdi-decreto-34508-2022
+    name: Decreto nº 34.508/2022 (FDI regulation)
+    applies_to: State of Ceará
+    url: https://www.adece.ce.gov.br/wp-content/uploads/sites/98/2023/08/Decreto-no-34.508-de-2022-1.pdf
+    expects: "34.508"
+    consolidated_through: "2023-08"
+    warning: File published in August 2023. Check for later amendments.
+
+  - id: rmf/fortaleza-code
+    name: Tax Code of Fortaleza (LC nº 159/2013)
+    applies_to: Municipality of Fortaleza
+    url: https://sefin.fortaleza.ce.gov.br/anexoCT/26/fzm3ezoxv.ryc177/pdf/Lei%20Complementar%20N%C2%BA%20159%20de%2023%20de%20Dezembro%20de%202013%20-%20Modifica%20a%20Lei%20n%C2%BA%2010
+    expects: "159"
+    warning: Could not confirm how recent the consolidated PDF is. Compare with https://sapl.fortaleza.ce.leg.br/ta/1029/text
+
+  - id: rmf/fortaleza-regulation
+    name: Regulation of the Fortaleza Tax Code (Decreto nº 13.716/2015)
+    applies_to: Municipality of Fortaleza
+    url: https://www.sefin.fortaleza.ce.gov.br/anexoCT/1243/fwrg5nerd.1p41119/pdf/Regulamento%20do%20C%C3%B3digo%20Tribut%C3%A1rio%20do%20Munic%C3%ADpio%20de%20Fortaleza
+    expects: "13.716"
+    warning: Could not confirm how recent the consolidated PDF is.
+
+  - id: rmf/caucaia
+    name: Tax Code of Caucaia (LC nº 02/2009)
+    applies_to: Municipality of Caucaia
+    url: https://sefin.caucaia.ce.gov.br/wp-content/uploads/2026/07/LC-022009-CTMC-23122009-Consolidada-ate-LC167_2026.pdf
+    expects: CAUCAIA
+    consolidated_through: LC nº 167/2026
+
+  - id: rmf/aquiraz
+    name: Tax Code of Aquiraz (LC nº 005/2013)
+    applies_to: Municipality of Aquiraz
+    url: https://sefin.aquiraz.ce.gov.br/upload/leis/dec0072026.pdf
+    expects: AQUIRAZ
+    consolidated_through: 2026-01-30 (Decreto nº 007/2026)
+
+  - id: rmf/eusebio
+    name: Tax Code of Eusébio (LC nº 36/2017)
+    applies_to: Municipality of Eusébio
+    url: https://sapl.eusebio.ce.leg.br/norma/1876
+    pdf_link: codigo_tributario
+    expects: EUSÉBIO
+    consolidated_through: "2024-10"
+    warning: Does not include LC nº 108/2024 or LC nº 134/2026, listed on the same page.
+
+  - id: rmf/sao-goncalo-do-amarante
+    name: Tax Code of São Gonçalo do Amarante (LC nº 006/2013)
+    applies_to: Municipality of São Gonçalo do Amarante (CE)
+    url: https://sefin.pmsga.ce.gov.br/wp-content/uploads/2022/01/CTM-CONSOLIDADO.pdf
+    expects: SÃO GONÇALO
+    consolidated_through: LC nº 11/2021
+    warning: Check later laws at https://sefin.pmsga.ce.gov.br/legislacao-tributaria/
+
+  - id: rmf/horizonte
+    name: Tax Code of Horizonte (LC nº 007/2017)
+    applies_to: Municipality of Horizonte
+    url: https://www.horizonte.ce.gov.br/leis.php?id=674
+    pdf_link: arquivos/674/
+    expects: HORIZONTE
+    warning: Original 2017 text, without amendments. The latest one found is LC nº 37/2026.
+
+  - id: rmf/itaitinga
+    name: Tax Code of Itaitinga (LC nº 002/2017)
+    applies_to: Municipality of Itaitinga
+    url: https://www.itaitinga.ce.gov.br/leis.php?id=301
+    pdf_link: arquivos/301/
+    expects: ITAITINGA
+    warning: 2017 text. Later amendments were not checked.
+
+  - id: rmf/pacatuba
+    name: Tax Code of Pacatuba (LC nº 021/2017)
+    applies_to: Municipality of Pacatuba
+    url: https://cmpacatuba.ce.gov.br/leis/827
+    pdf_link: arquivos/827/
+    expects: PACATUBA
+    warning: Original 2017 text. Amended in 2021 (LC nº 030 and 031) and in December 2025.
+
+  - id: rmf/chorozinho
+    name: Tax Code of Chorozinho (Lei nº 653/2017)
+    applies_to: Municipality of Chorozinho
+    url: https://www.mpce.mp.br/wp-content/uploads/2019/09/CodigoTributario-Chorozinho-Lei0653-2017.pdf
+    expects: CHOROZINHO
+    consolidated_through: "2019"
+    warning: "Copy from the Ceará Public Prosecutor's Office, dated 2019. Confirm with the city whether it is still in force."
+
+  - id: rmf/paraipaba
+    name: Tax Code of Paraipaba
+    applies_to: Municipality of Paraipaba
+    url: https://www.mpce.mp.br/wp-content/uploads/2019/09/CodigoTributario-Paraipaba.pdf
+    expects: PARAIPABA
+    consolidated_through: "2019"
+    warning: "Copy from the Ceará Public Prosecutor's Office, dated 2019. Confirm with the city whether it is still in force."
+
+  - id: rmf/trairi
+    name: Tax Code of Trairi
+    applies_to: Municipality of Trairi
+    url: https://www.mpce.mp.br/wp-content/uploads/2019/09/CodigoTributario-Trairi.pdf
+    expects: TRAIRI
+    consolidated_through: "2019"
+    warning: "Copy from the Ceará Public Prosecutor's Office, dated 2019. Confirm with the city whether it is still in force."
+
+  - id: rmf/maracanau
+    name: Tax Code of Maracanaú (Lei nº 3.805/2025)
+    applies_to: Municipality of Maracanaú
+    url: https://www.maracanau.ce.gov.br/download/lei-n-3-805-2025-institui-o-codigo-tributario-do-municipio-de-maracanau-e-da-outras-providencias/
+    warning: New code, from 2025. Lei nº 1.808/2012, still easy to find online, is the previous one.
+    auto: false
+
+  - id: rmf/paracuru
+    name: Tax Code of Paracuru (LC nº 001/2022)
+    applies_to: Municipality of Paracuru
+    url: https://servicos2.speedgov.com.br/paracuru/legislacoes
+    auto: false
+
+  - id: rmf/pindoretama
+    name: Tax Code of Pindoretama (Lei nº 474/2017)
+    applies_to: Municipality of Pindoretama
+    url: https://www.pindoretama.ce.gov.br/leis.php
+    warning: Amended by Lei nº 775/2025.
+    auto: false
+
+  - id: rmf/cascavel
+    name: Tax Code of Cascavel (Lei nº 1.203/2005)
+    applies_to: Municipality of Cascavel (CE)
+    url: https://www.cascavel.ce.gov.br/
+    warning: Only a 2018 copy outside the official site was found. Not to be confused with Cascavel, Paraná.
+    auto: false
+
+  - id: rmf/maranguape
+    name: Tax Code of Maranguape
+    applies_to: Municipality of Maranguape
+    url: https://maranguape.ce.gov.br/leis
+    auto: false
+
+  - id: rmf/pacajus
+    name: Tax Code of Pacajus
+    applies_to: Municipality of Pacajus
+    url: https://www.pacajus.ce.gov.br/
+    auto: false
+
+  - id: rmf/guaiuba
+    name: Tax Code of Guaiúba
+    applies_to: Municipality of Guaiúba
+    url: https://www.guaiuba.ce.gov.br/
+    auto: false
+
+  - id: rmf/sao-luis-do-curu
+    name: Tax Code of São Luís do Curu
+    applies_to: Municipality of São Luís do Curu
+    url: http://www.saoluisdocuru.ce.gov.br/transparencia/legislacao/lista/
+    auto: false
