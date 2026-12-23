@@ -31,7 +31,7 @@ const normalize = (t) => t.replace(/<[^>]+>/g, " ").replace(/&nbsp;|\u00a0/g, " 
 const now = () => new Date().toISOString();
 let failures = 0;
 
-function fail(id, error) {
+function fail(id, error, optional = false) {
   if (error.code === "NEEDS_OCR") {
     state[id] = { ...state[id], needs_ocr: true };
     delete state[id].error;
@@ -39,9 +39,9 @@ function fail(id, error) {
     console.log(`MANUAL ${id}: ${error.message}`);
     return;
   }
-  failures++;
+  if (!optional) failures++;
   state[id] = { ...state[id], error: error.message, error_at: now() };
-  console.error(`FAIL  ${id}: ${error.message}`);
+  console.error(`${optional ? "SKIP " : "FAIL "} ${id}: ${error.message}`);
 }
 
 async function convertBytes(bytes, type, law) {
@@ -87,7 +87,7 @@ for (const law of targets) {
     for (const v of notInMap) console.log(`      NOT IN MAP: ${v} changes this law; consider adding it to laws.yml`);
     for (const a of [law.warning, ...summary.warnings].filter(Boolean)) console.log(`      warning: ${a}`);
   } catch (error) {
-    fail(law.id, error);
+    fail(law.id, error, law.optional);
   }
 }
 

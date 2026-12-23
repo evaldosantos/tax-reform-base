@@ -71,6 +71,7 @@ State and municipal gazettes are not read automatically.
 | `expects` | Text that must be on the page, so the wrong page is never saved |
 | `amends` | Laws changed by this one |
 | `auto: false` | Tracked by hand |
+| `optional: true` | A failure is recorded but does not fail the run |
 | `pdf_link` | Part of the address of the PDF to look for on the page |
 | `applies_to` | Where the rule is valid |
 | `consolidated_through` | How far the official text already includes amendments |

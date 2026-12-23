@@ -86,10 +86,11 @@ laws:
   - id: rmf/sao-goncalo-do-amarante
     name: Tax Code of São Gonçalo do Amarante (LC nº 006/2013)
     applies_to: Municipality of São Gonçalo do Amarante (CE)
-    url: https://sefin.pmsga.ce.gov.br/wp-content/uploads/2022/01/CTM-CONSOLIDADO.pdf
+    url: https://sefin.pmsga.ce.gov.br/legislacao-tributaria/
+    pdf_link: CTM-PMSGA-Compilada
     expects: SÃO GONÇALO
-    consolidated_through: LC nº 11/2021
-    warning: Check later laws at https://sefin.pmsga.ce.gov.br/legislacao-tributaria/
+    consolidated_through: LC nº 28/2025
+    optional: true
 
   - id: rmf/horizonte
     name: Tax Code of Horizonte (LC nº 007/2017)
