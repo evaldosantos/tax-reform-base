@@ -11,6 +11,7 @@
     "dou": "node src/dou.js",
     "status": "node src/status.js",
     "mcp": "node --no-warnings mcp/local.js",
+    "publish-index": "node mcp/publish.js",
     "test": "node --test"
   },
   "dependencies": {

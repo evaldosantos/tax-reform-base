@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { after, before, test } from "node:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
+import { buildIndex } from "../mcp/build.js";
 import { toMatch } from "../mcp/search.js";
 import { createServer } from "../mcp/server.js";
 import { openIndex } from "../mcp/sqlite.js";
@@ -87,6 +88,15 @@ test("several articles open in one call, with the dates only once", async () => 
   assert.equal(isError, undefined);
   assert.match(text, /No document with id lc-9\/art-001[\s\S]*30 dias[\s\S]*ISS segue/);
   assert.equal(text.match(/## Freshness/g).length, 1);
+});
+
+test("only changed documents are published again", () => {
+  const first = buildIndex(root);
+  const published = first.statements.filter((s) => s.sql.startsWith("INSERT INTO docs VALUES")).map((s) => ({ id: s.params[0], parts: s.params[11], hash: s.params[13] }));
+  assert.equal(first.changed, published.length);
+  const again = buildIndex(root, [...published.map((d) => (d.id === "rmf/a/art-001" ? { ...d, hash: "old" } : d)), { id: "gone/art-001", parts: 2, hash: "x" }]);
+  assert.deepEqual([again.changed, again.removed], [1, 1]);
+  assert.equal(again.statements.filter((s) => s.sql.startsWith("DELETE FROM docs_fts")).length, 3);
 });
 
 test("coverage lists what is missing", async () => {

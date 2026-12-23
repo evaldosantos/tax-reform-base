@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { parse } from "yaml";
 import { readMap, readState, slug } from "../src/state.js";
+import { hashOf, rowidOf, splitText } from "./parts.js";
 import { SCHEMA } from "./schema.js";
 
 function readDoc(file) {
@@ -94,24 +95,45 @@ function sourceRows(map, checks, docs) {
   });
 }
 
-export function buildIndex(root) {
+function docStatements(doc) {
+  const parts = splitText(doc.text);
+  const row = [doc.id, doc.kind, doc.law, doc.title, doc.hierarchy, doc.applies_to, doc.url, doc.date, doc.repealed ? 1 : 0, weightOf(doc), JSON.stringify(doc.meta), parts.length, rowidOf(doc.id, 1), doc.hash];
+  return [
+    ["INSERT INTO docs VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", ...row],
+    ...parts.flatMap((text, i) => [
+      ["INSERT INTO parts VALUES (?, ?, ?)", rowidOf(doc.id, i + 1), doc.id, i + 1],
+      ["INSERT INTO docs_fts (rowid, title, hierarchy, text) VALUES (?, ?, ?, ?)", rowidOf(doc.id, i + 1), doc.title, doc.hierarchy, text],
+    ]),
+    ...[...new Set(doc.links)].map((target) => ["INSERT INTO links VALUES (?, ?)", doc.id, target]),
+  ];
+}
+
+const removeStatements = (id, parts) => [
+  ...Array.from({ length: parts }, (_, i) => rowidOf(id, i + 1)).flatMap((rowid) => [
+    ["DELETE FROM docs_fts WHERE rowid = ?", rowid],
+    ["DELETE FROM parts WHERE rowid = ?", rowid],
+  ]),
+  ["DELETE FROM links WHERE doc = ?", id],
+  ["DELETE FROM docs WHERE id = ?", id],
+];
+
+export function buildIndex(root, published = []) {
   const checks = readState(root);
-  const docs = [...lawDocs(root), ...updateDocs(root)];
-  const statements = SCHEMA.map((sql) => ({ sql, params: [] }));
-  const add = (sql, ...params) => statements.push({ sql, params });
-  docs.forEach((d, i) => {
-    add(
-      "INSERT INTO docs VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-      i + 1, d.id, d.kind, d.law, d.title, d.hierarchy, d.applies_to, d.url, d.date, d.repealed ? 1 : 0, weightOf(d), JSON.stringify(d.meta), d.text,
-    );
-    add("INSERT INTO docs_fts (rowid, title, hierarchy, text) VALUES (?, ?, ?, ?)", i + 1, d.title, d.hierarchy, d.text);
-    for (const target of new Set(d.links)) add("INSERT INTO links VALUES (?, ?)", d.id, target);
-  });
   const map = readMap(root);
-  for (const row of amendmentRows(map, checks, docs)) add("INSERT OR IGNORE INTO amendments VALUES (?, ?, ?)", ...row);
-  for (const s of sourceRows(map, checks, docs)) {
-    add("INSERT INTO sources VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", s.id, s.name, s.applies_to, s.url, s.state, s.checked_at, JSON.stringify(s.pending), s.warning, s.documents);
-  }
-  add("INSERT INTO info VALUES (?, ?)", "gazette_read_until", checks.dou?.read_until ?? null);
-  return { statements, documents: docs.length };
+  const docs = [...lawDocs(root), ...updateDocs(root)].map((d) => ({ ...d, hash: hashOf(d) }));
+  const before = new Map(published.map((d) => [d.id, d]));
+  const now = new Set(docs.map((d) => d.id));
+  const changed = docs.filter((d) => before.get(d.id)?.hash !== d.hash);
+  const removed = published.filter((d) => !now.has(d.id));
+  const statements = [
+    ...SCHEMA.map((sql) => [sql]),
+    ...removed.flatMap((d) => removeStatements(d.id, d.parts)),
+    ...changed.flatMap((d) => [...(before.has(d.id) ? removeStatements(d.id, before.get(d.id).parts) : []), ...docStatements(d)]),
+    ["DELETE FROM amendments"],
+    ...amendmentRows(map, checks, docs).map((row) => ["INSERT OR IGNORE INTO amendments VALUES (?, ?, ?)", ...row]),
+    ["DELETE FROM sources"],
+    ...sourceRows(map, checks, docs).map((s) => ["INSERT INTO sources VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", s.id, s.name, s.applies_to, s.url, s.state, s.checked_at, JSON.stringify(s.pending), s.warning, s.documents]),
+    ["INSERT OR REPLACE INTO info VALUES (?, ?)", "gazette_read_until", checks.dou?.read_until ?? null],
+  ].map(([sql, ...params]) => ({ sql, params }));
+  return { statements, documents: docs.length, changed: changed.length, removed: removed.length };
 }

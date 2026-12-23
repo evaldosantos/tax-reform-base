@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/wrangler@4.177.0/config-schema.json",
+  "name": "tax-reform-base",
+  "main": "mcp/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tax-reform-base", "database_id": "5075541c-380a-46e5-b657-b184b82f56c3" }
+  ]
+}

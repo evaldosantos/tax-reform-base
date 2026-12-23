@@ -95,6 +95,20 @@ claude mcp add tax-reform -- node --no-warnings "$PWD/mcp/local.js"
 
 After a `git pull`, start a new session to load the new texts.
 
+### On Cloudflare
+
+The same server runs as a Worker, with the index in a D1 database. Every request needs the token.
+
+```bash
+npx wrangler@4.177.0 login
+npx wrangler@4.177.0 d1 create tax-reform-base    # copy the id to wrangler.jsonc
+npm run publish-index                             # sends only what changed
+npx wrangler@4.177.0 deploy
+npx wrangler@4.177.0 secret put MCP_TOKEN
+```
+
+The address is `https://tax-reform-base.<your-subdomain>.workers.dev/mcp`, with the header `Authorization: Bearer <token>`.
+
 When an act changes a law and the official text does not include it yet, the server shows the amendment next to the affected article.
 
 ## Folders

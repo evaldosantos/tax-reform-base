@@ -1,5 +1,9 @@
 const STOPWORDS = new Set("a o as os um uma e ou de da do das dos em na no nas nos para por com sem que qual quais como quando onde ao aos se sobre ser sera e tem ha the of and".split(" "));
-const PART_SIZE = 20_000;
+
+async function rowidOf(id, part) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${id}#${part}`));
+  return new Uint8Array(digest).slice(0, 6).reduce((n, byte) => n * 256 + byte, 0);
+}
 
 const fold = (t) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
@@ -14,7 +18,7 @@ export function toMatch(query, operator) {
   return words.slice(0, 12).map(stem).join(` ${operator} `);
 }
 
-const DOC = "d.id, d.kind, d.law, d.title, d.hierarchy, d.applies_to, d.url, d.date, d.repealed, d.meta";
+const DOC = "d.id, d.kind, d.law, d.title, d.hierarchy, d.applies_to, d.url, d.date, d.repealed, d.meta, d.parts";
 const decode = (row) => ({ ...row, repealed: Boolean(row.repealed), meta: JSON.parse(row.meta) });
 const holes = (list) => list.map(() => "?").join(", ");
 
@@ -32,13 +36,13 @@ export function createStore(query) {
   async function find(match, { sql, params }, limit) {
     if (!match) return [];
     const rows = await query(
-      `SELECT ${DOC}, snippet(docs_fts, 2, '', '', ' … ', 48) AS excerpt
-       FROM docs_fts JOIN docs d ON d.rowid = docs_fts.rowid
+      `SELECT ${DOC}, p.part, snippet(docs_fts, 2, '', '', ' … ', 48) AS excerpt
+       FROM docs_fts JOIN parts p ON p.rowid = docs_fts.rowid JOIN docs d ON d.id = p.doc
        WHERE docs_fts MATCH ? AND ${sql}
        ORDER BY bm25(docs_fts, 4.0, 2.0, 1.0) * d.weight LIMIT ?`,
       [match, ...params, limit],
     );
-    return rows.map(decode);
+    return rows.filter((r, i) => rows.findIndex((x) => x.id === r.id) === i).map(decode);
   }
 
   const FEDERAL = { sql: "d.kind = 'law' AND d.applies_to IS NULL", params: [] };
@@ -47,7 +51,7 @@ export function createStore(query) {
 
   async function findBest(text, scope, limit, perLaw) {
     const pick = [];
-    const focused = { sql: `${scope.sql} AND length(d.text) <= 40000`, params: scope.params };
+    const focused = { sql: `${scope.sql} AND d.parts <= 2`, params: scope.params };
     for (const [operator, within] of [["AND", focused], ["OR", scope]]) {
       for (const doc of await find(toMatch(text, operator), within, limit * 6)) {
         if (pick.length === limit) return pick;
@@ -72,7 +76,8 @@ export function createStore(query) {
   async function updatesAffecting(targets) {
     if (!targets.length) return [];
     const rows = await query(
-      `SELECT DISTINCT ${DOC}, substr(d.text, 1, 700) AS excerpt FROM links l JOIN docs d ON d.id = l.doc
+      `SELECT DISTINCT ${DOC}, substr(f.text, 1, 700) AS excerpt
+       FROM links l JOIN docs d ON d.id = l.doc JOIN docs_fts f ON f.rowid = d.first_part
        WHERE d.kind = 'update' AND l.target IN (${holes(targets)}) ORDER BY d.date DESC LIMIT 5`,
       targets,
     );
@@ -103,11 +108,11 @@ export function createStore(query) {
 
     async article({ id, part = 1 }) {
       const clean = id.trim().replace(/^base\//, "").replace(/\.md$/, "").replace(/\/art-(\d{1,2})(?=$|-)/, (_, n) => `/art-${n.padStart(3, "0")}`);
-      const [row] = await query(`SELECT ${DOC}, d.text FROM docs d WHERE d.id = ?`, [clean]);
+      const [row] = await query(`SELECT ${DOC} FROM docs d WHERE d.id = ?`, [clean]);
       if (!row) return null;
       const doc = decode(row);
-      const parts = Math.max(1, Math.ceil(doc.text.length / PART_SIZE));
-      const current = Math.min(Math.max(1, part), parts);
+      const current = Math.min(Math.max(1, part), doc.parts);
+      const [{ text }] = await query("SELECT text FROM docs_fts WHERE rowid = ?", [await rowidOf(clean, current)]);
       const linked = await query(
         `SELECT d.id, d.title FROM links l JOIN docs d ON d.id = l.target WHERE l.doc = ?
          UNION SELECT d.id, d.title FROM links l JOIN docs d ON d.id = l.doc WHERE l.target = ? AND d.kind = 'law' LIMIT 20`,
@@ -116,8 +121,7 @@ export function createStore(query) {
       const amendments = await query(`SELECT ${DOC} FROM amendments a JOIN docs d ON d.id = a.doc WHERE a.article = ?`, [clean]);
       return {
         amendments: amendments.map(decode),
-        doc: { ...doc, text: doc.text.slice((current - 1) * PART_SIZE, current * PART_SIZE) },
-        part: current, parts, linked, updates: await updatesAffecting([doc.law, clean]), sources: await sourcesFor([doc.law]), gazette: await gazette(),
+        doc: { ...doc, text }, part: current, parts: doc.parts, linked, updates: await updatesAffecting([doc.law, clean]), sources: await sourcesFor([doc.law]), gazette: await gazette(),
       };
     },
 

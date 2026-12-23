@@ -20,7 +20,7 @@ const lines = (...items) => items.filter(Boolean).join("\n");
 
 const lawEntry = (d) => lines(
   `### ${d.title}${d.repealed ? " (REPEALED)" : ""}`,
-  `id: ${d.id}`,
+  `id: ${d.id}${d.parts > 1 ? ` (${d.part ? `excerpt from part ${d.part} of ` : "parts: "}${d.parts})` : ""}`,
   d.applies_to && `Applies only to: ${d.applies_to}`,
   d.hierarchy && `Section: ${d.hierarchy}`,
   d.meta.amended_by?.length && `Text already includes changes by: ${d.meta.amended_by.join(", ")}`,
