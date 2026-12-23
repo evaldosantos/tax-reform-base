@@ -1,0 +1,119 @@
+---
+law: "rmf/aquiraz"
+applies_to: "Municipality of Aquiraz"
+consolidated_through: "2026-01-30 (Decreto nº 007/2026)"
+annex: "Anexo X"
+source: "https://sefin.aquiraz.ce.gov.br/upload/leis/dec0072026.pdf"
+repealed: false
+amended_by: []
+---
+
+# Tax Code of Aquiraz (LC nº 005/2013), Anexo X
+
+ANEXO X da Lei Complementar nº 005, de 22 de novembro de 2013.
+
+ALVARÁS DE LICENÇAS PARA FINS DIVERSOS Veículos automotores
+
+ITEM | NATUREZA | VALOR EM R$
+
+20 | VEÍCULOS
+
+ÔNIBUS
+
+NOVOS (ZERO KM) | 395,00
+
+COM 01 (UM) ANO DE USO | 369,50
+
+COM 02 (DOIS) ANOS DE USO | 343,00
+
+COM 03 (TERÊS ANOS DE USO | 316,70
+
+COM 04 (QUATRO) ANOS DE USO | 290,00
+
+COM 05 (CINCO) ANOS DE USO | 264,00
+
+COM 06 (SEIS) ANOS DE USO | 237,50
+
+COM 07 (SETE) ANOS DE USO | 211,00
+
+COM 08 (OITO) ANOS DE USO | 184,80
+
+COM 09 (NOVE) ANOS DE USO | 158,30
+
+COM 10 (DEZ) ANOS DE USO | 132,00
+
+COM MAIS DE 10 ANOS DE USO | 118,80
+
+MICRO-ÔNIBUS
+
+NOVOS (ZERO KM) | 263,90
+
+COM 01 (UM) ANO DE USO | 250,70
+
+COM 02 (DOIS) ANOS DE USO | 237,50
+
+COM 03 (TERÊS ANOS DE USO | 224,30
+
+COM 04 (QUATRO) ANOS DE USO | 145,60
+
+COM 05 (CINCO) ANOS DE USO | 197,90
+
+COM 06 (SEIS) ANOS DE USO | 184,70
+
+COM 07 (SETE) ANOS DE USO | 118,30
+
+COM 08 (OITO) ANOS DE USO | 159,20
+
+COM 09 (NOVE) ANOS DE USO | 145,15
+
+COM 10 (DEZ) ANOS DE USO | 132,00
+
+COM MAIS DE 10 ANOS DE USO | 105,60
+
+TRANSPORTE ALTERNATIVO (VANS, KOMBI E AFINS)
+
+NOVOS (ZERO KM) | 224,30
+
+COM 01 (UM) ANO DE USO | 219,00
+
+COM 02 (DOIS) ANOS DE USO | 211,10
+
+COM 03 (TERÊS ANOS DE USO | 203,20
+
+COM 04 (QUATRO) ANOS DE USO | 195,30
+
+COM 05 (CINCO) ANOS DE USO | 184,70
+
+COM 06 (SEIS) ANOS DE USO | 171,50
+
+COM 07 (SETE) ANOS DE USO | 158,30
+
+COM 08 (OITO) ANOS DE USO | 145,15
+
+COM 09 (NOVE) ANOS DE USO | 132,00
+
+COM 10 (DEZ) ANOS DE USO | 118,80
+
+COM MAIS DE 10 ANOS DE USO | 92,40
+
+TÁXI | 90,00
+
+BUGRE | 45,00
+
+MOTO-TAXI | 30,00
+
+TRANSFERÊNCIA DE PROPRIEDADE DE VEÍCULO | 45,00
+
+ANEXO XI da Lei Complementar nº 005, de 22 de novembro de 2013. TABELA PARA COBRANÇA DA TAXA DE REGISTRO E INSPEÇÃO SANITÁRIA Estabelecimentos comerciais, industriais, de prestação de serviços e similares
+
+ITEM | DISCRIMINAÇÃO | EM R$
+
+Área construída:
+
+01 | Até 30m² | 50,00
+
+02 | De 31m² até 60m² | 80,00
+
+03 | De 61m² até 120m² | 150,00
+
+04 | De 121m² em diante (por cada m² acrescido do item anterior) | 0,15
