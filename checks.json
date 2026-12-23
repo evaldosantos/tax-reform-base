@@ -629,5 +629,216 @@
     "pending": [],
     "amended_by": [],
     "not_in_map": []
+  },
+  "ceara/icms-lei-18665-2023": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T18:49:43.876Z",
+    "changed_at": "2026-12-23T18:49:43.877Z",
+    "awaiting_review": 198,
+    "articles": 198,
+    "annexes": 0,
+    "tables": 0,
+    "repealed": 0,
+    "warnings": [],
+    "pending": [],
+    "amended_by": [],
+    "not_in_map": []
+  },
+  "ceara/icms-regulation-book-1": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T18:49:53.002Z",
+    "changed_at": "2026-12-23T18:49:53.002Z",
+    "awaiting_review": 115,
+    "articles": 113,
+    "annexes": 2,
+    "tables": 0,
+    "repealed": 0,
+    "warnings": [
+      "annexes: jump from 1 to 4",
+      "4507 rows in columns: check the tables against the original PDF"
+    ],
+    "pending": [],
+    "amended_by": [],
+    "not_in_map": []
+  },
+  "ceara/icms-regulation-book-4": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T18:49:55.168Z",
+    "changed_at": "2026-12-23T18:49:55.168Z",
+    "awaiting_review": 195,
+    "articles": 195,
+    "annexes": 0,
+    "tables": 0,
+    "repealed": 0,
+    "warnings": [
+      "1 rows in columns: check the tables against the original PDF"
+    ],
+    "pending": [],
+    "amended_by": [],
+    "not_in_map": []
+  },
+  "ceara/fdi-lei-10367-1979": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T18:49:59.638Z",
+    "changed_at": "2026-12-23T18:49:59.638Z",
+    "awaiting_review": 12,
+    "articles": 12,
+    "annexes": 0,
+    "tables": 0,
+    "repealed": 0,
+    "warnings": [],
+    "pending": [],
+    "amended_by": [],
+    "not_in_map": []
+  },
+  "ceara/fdi-decreto-34508-2022": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T18:50:00.917Z",
+    "changed_at": "2026-12-23T18:50:00.917Z",
+    "awaiting_review": 67,
+    "articles": 67,
+    "annexes": 0,
+    "tables": 0,
+    "repealed": 0,
+    "warnings": [
+      "36 rows in columns: check the tables against the original PDF"
+    ],
+    "pending": [],
+    "amended_by": [],
+    "not_in_map": []
+  },
+  "rmf/fortaleza-code": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T18:50:04.456Z",
+    "changed_at": "2026-12-23T18:50:04.456Z",
+    "awaiting_review": 417,
+    "articles": 411,
+    "annexes": 6,
+    "tables": 0,
+    "repealed": 0,
+    "warnings": [
+      "annexes: jump from 1 to 3",
+      "390 rows in columns: check the tables against the original PDF"
+    ],
+    "pending": [],
+    "amended_by": [
+      "Lei Complementar nº 172/2014"
+    ],
+    "not_in_map": []
+  },
+  "rmf/fortaleza-regulation": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T18:50:11.606Z",
+    "changed_at": "2026-12-23T18:50:11.606Z",
+    "awaiting_review": 1007,
+    "articles": 994,
+    "annexes": 13,
+    "tables": 0,
+    "repealed": 0,
+    "warnings": [
+      "the approving act (60 blocks before art. 1 of the regulation) was left out",
+      "annexes: jump from 6 to 8",
+      "annexes: jump from 10 to 12",
+      "868 rows in columns: check the tables against the original PDF"
+    ],
+    "pending": [],
+    "amended_by": [],
+    "not_in_map": []
+  },
+  "rmf/caucaia": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T18:50:17.837Z",
+    "changed_at": "2026-12-23T18:50:17.837Z",
+    "awaiting_review": 338,
+    "articles": 336,
+    "annexes": 2,
+    "tables": 0,
+    "repealed": 0,
+    "warnings": [
+      "annexes: jump from 1 to 3",
+      "330 rows in columns: check the tables against the original PDF"
+    ],
+    "pending": [],
+    "amended_by": [
+      "Lei Complementar nº 05/2012",
+      "Lei Complementar nº 08/2012"
+    ],
+    "not_in_map": []
+  },
+  "rmf/aquiraz": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T18:50:19.589Z",
+    "changed_at": "2026-12-23T18:50:19.589Z",
+    "awaiting_review": 272,
+    "articles": 258,
+    "annexes": 14,
+    "tables": 0,
+    "repealed": 0,
+    "warnings": [
+      "annexes: jump from 10 to 12",
+      "annexes: jump from 14 to 16",
+      "740 rows in columns: check the tables against the original PDF"
+    ],
+    "pending": [],
+    "amended_by": [
+      "Lei Complementar nº 157/2016",
+      "Lei Complementar nº 183/2021"
+    ],
+    "not_in_map": []
+  },
+  "rmf/eusebio": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T18:50:23.644Z",
+    "changed_at": "2026-12-23T18:50:23.644Z",
+    "awaiting_review": 330,
+    "articles": 319,
+    "annexes": 11,
+    "tables": 0,
+    "repealed": 0,
+    "warnings": [
+      "832 rows in columns: check the tables against the original PDF"
+    ],
+    "pending": [],
+    "amended_by": [],
+    "not_in_map": []
+  },
+  "rmf/sao-goncalo-do-amarante": {
+    "error": "could not download https://sefin.pmsga.ce.gov.br/wp-content/uploads/2022/01/CTM-CONSOLIDADO.pdf: HTTP 404",
+    "error_at": "2026-12-23T18:50:59.107Z"
+  },
+  "rmf/horizonte": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T18:51:02.062Z",
+    "changed_at": "2026-12-23T18:51:02.062Z",
+    "awaiting_review": 117,
+    "articles": 109,
+    "annexes": 8,
+    "tables": 0,
+    "repealed": 0,
+    "warnings": [
+      "articles: jump from 26 to 28",
+      "articles: jump from 95 to 97",
+      "annexes: jump from 2 to 4",
+      "articles not found: 27, 96",
+      "785 rows in columns: check the tables against the original PDF"
+    ],
+    "pending": [],
+    "amended_by": [],
+    "not_in_map": []
+  },
+  "rmf/itaitinga": {
+    "needs_ocr": true
+  },
+  "rmf/pacatuba": {
+    "needs_ocr": true
+  },
+  "rmf/chorozinho": {
+    "needs_ocr": true
+  },
+  "rmf/paraipaba": {
+    "needs_ocr": true
+  },
+  "rmf/trairi": {
+    "needs_ocr": true
   }
 }
