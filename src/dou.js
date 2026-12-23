@@ -5,6 +5,7 @@ import { saveState, saveUpdate, readState, readMap } from "./state.js";
 
 const BASE = process.env.INLABS_URL ?? "https://inlabs.in.gov.br";
 const LOOKBACK_DAYS = 15;
+const FRESH_LOGIN_MS = 60_000;
 
 const clean = (t) => t.replace(/[\s\u00a0]+/g, " ").trim();
 const fold = (t) => clean(t).normalize("NFD").replace(/\p{M}/gu, "").replace(/[º°]/g, "o").toLowerCase();
@@ -37,7 +38,7 @@ export function priority(article) {
   return act && changes ? "high" : "normal";
 }
 
-async function logIn() {
+export async function logIn() {
   const r = await fetch(`${BASE}/logar.php`, {
     method: "POST",
     redirect: "manual",
@@ -47,20 +48,24 @@ async function logIn() {
   });
   const cookie = r.headers.getSetCookie().map((c) => c.split(";")[0]).find((c) => c.startsWith("inlabs_session_cookie="));
   if (!cookie) throw new Error("INLABS rejected the login; check INLABS_EMAIL and INLABS_PASSWORD");
-  return cookie;
+  return { cookie, at: Date.now() };
 }
 
-async function edition(cookie, day, section) {
+export async function edition(session, day, section) {
   for (let i = 1; ; i++) {
     try {
       const r = await fetch(`${BASE}/index.php?p=${day}&dl=${day}-${section}.zip`, {
-        headers: { Cookie: cookie, origem: "736372697074" },
+        headers: { Cookie: session.cookie, origem: "736372697074" },
         signal: AbortSignal.timeout(180_000),
       });
       if (r.status === 404) return null;
       const bytes = new Uint8Array(await r.arrayBuffer());
-      if (!r.ok || bytes[0] !== 0x50 || bytes[1] !== 0x4b) throw new Error(`${section} on ${day}: unexpected response (HTTP ${r.status})`);
-      return unzipSync(bytes, { filter: (f) => f.name.toLowerCase().endsWith(".xml") });
+      const isZip = bytes[0] === 0x50 && bytes[1] === 0x4b;
+      if (r.ok && isZip) return unzipSync(bytes, { filter: (f) => f.name.toLowerCase().endsWith(".xml") });
+      const isPage = /^\s*</.test(new TextDecoder().decode(bytes.subarray(0, 200)));
+      if (!r.ok || !isPage) throw new Error(`${section} on ${day}: unexpected response (HTTP ${r.status})`);
+      if (Date.now() - session.at < FRESH_LOGIN_MS) return null;
+      Object.assign(session, await logIn());
     } catch (error) {
       if (i >= 3) throw error;
       await new Promise((ok) => setTimeout(ok, 3000 * i));
@@ -91,13 +96,13 @@ async function main() {
 
   let exitCode = 0;
   try {
-    const cookie = await logIn();
+    const session = await logIn();
     for (const day of daysBetween(start, today)) {
       let read = 0;
       let matched = 0;
       let editions = 0;
       for (const section of dou.sections) {
-        const xmls = await edition(cookie, day, section);
+        const xmls = await edition(session, day, section);
         if (!xmls) continue;
         editions++;
         for (const bytes of Object.values(xmls)) {

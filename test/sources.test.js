@@ -5,7 +5,7 @@ import { decode, isPdf } from "../src/download.js";
 import { parse } from "yaml";
 import { findPdf, readCollection, readNews } from "../src/collections.js";
 import { build } from "../src/convert.js";
-import { citedTerms, daysBetween, priority, readArticle } from "../src/dou.js";
+import { citedTerms, daysBetween, edition, priority, readArticle } from "../src/dou.js";
 import { pdfBlocks } from "../src/pdf.js";
 
 const fixture = (n) => readFileSync(new URL(`fixtures/${n}`, import.meta.url));
@@ -92,4 +92,19 @@ test("local map: all 19 municipalities, no repeated id", () => {
   assert.equal(cities.size, 19);
   assert.equal(new Set(laws.map((n) => n.id)).size, laws.length);
   assert.ok(laws.every((n) => n.applies_to));
+});
+
+test("DOU: a page instead of a zip means no edition, but only after a fresh login", async (t) => {
+  let logins = 0;
+  t.mock.method(globalThis, "fetch", async (url) => {
+    if (!String(url).endsWith("/logar.php")) return new Response("\n<!DOCTYPE html><html></html>");
+    logins++;
+    return new Response("", { headers: { "set-cookie": "inlabs_session_cookie=new; path=/" } });
+  });
+  assert.equal(await edition({ cookie: "a", at: Date.now() }, "2026-12-12", "DO1"), null);
+  assert.equal(logins, 0);
+  const old = { cookie: "a", at: 0 };
+  assert.equal(await edition(old, "2026-12-12", "DO1"), null);
+  assert.equal(logins, 1);
+  assert.equal(old.cookie, "inlabs_session_cookie=new");
 });
