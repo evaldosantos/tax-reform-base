@@ -10,13 +10,16 @@
     "update": "node src/update.js",
     "dou": "node src/dou.js",
     "status": "node src/status.js",
+    "mcp": "node --no-warnings mcp/local.js",
     "test": "node --test"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "cheerio": "^1.2.0",
     "fflate": "^0.8.4",
     "iconv-lite": "^0.6.3",
     "pdfjs-dist": "^6.5.438",
-    "yaml": "^2.9.1"
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   }
 }

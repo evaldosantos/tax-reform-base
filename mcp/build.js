@@ -1,0 +1,117 @@
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join, relative, sep } from "node:path";
+import { parse } from "yaml";
+import { readMap, readState, slug } from "../src/state.js";
+import { SCHEMA } from "./schema.js";
+
+function readDoc(file) {
+  const [, header, body] = /^---\n([\s\S]*?)\n---\n+([\s\S]*)$/.exec(readFileSync(file, "utf8"));
+  const [, title, text] = /^# (.*)\n+([\s\S]*)$/.exec(body);
+  return { fields: parse(header), title, text: text.trim() };
+}
+
+const markdownIn = (dir) =>
+  existsSync(dir)
+    ? readdirSync(dir, { recursive: true }).filter((f) => f.endsWith(".md")).map((f) => join(dir, f)).sort()
+    : [];
+
+const idOf = (dir, file) => relative(dir, file).split(sep).join("/").replace(/\.md$/, "");
+
+function lawDocs(root) {
+  const dir = join(root, "base");
+  return markdownIn(dir).map((file) => {
+    const { fields, title, text } = readDoc(file);
+    const { law, hierarchy = {}, applies_to = null, source, repealed = false, amended_by = [], related = [], warning, consolidated_through } = fields;
+    return {
+      id: idOf(dir, file), kind: "law", law, title, hierarchy: Object.values(hierarchy).join(" > "), applies_to, url: source,
+      date: null, repealed, meta: { amended_by, warning, consolidated_through }, text, links: related,
+    };
+  });
+}
+
+function updateDocs(root) {
+  const dir = join(root, "updates");
+  return markdownIn(dir).map((file) => {
+    const { fields, title, text } = readDoc(file);
+    const { date, origin, source, priority = "normal", reviewed = false, affects = [] } = fields;
+    return {
+      id: `updates/${idOf(dir, file)}`, kind: "update", law: "updates", title, hierarchy: "", applies_to: null, url: source,
+      date, repealed: false, meta: { origin, priority, reviewed }, text, links: affects,
+    };
+  });
+}
+
+const LONG_TEXT = 40_000;
+const isQuoted = (line) => line.startsWith("> ");
+
+function weightOf(doc) {
+  const size = (list) => list.reduce((sum, line) => sum + line.length, 0);
+  const all = doc.text.split("\n");
+  if (doc.text.length > LONG_TEXT) return 0.5;
+  return size(all.filter(isQuoted)) > size(all) / 2 ? 0.35 : 1;
+}
+
+const quotedArticles = (doc, law) =>
+  [...doc.text.matchAll(/^> ["“]Art\. ?(\d+)[º°o.]*(?:-([A-Z]))?/gm)].map((m) => `${law}/art-${m[1].padStart(3, "0")}${m[2] ? `-${m[2].toLowerCase()}` : ""}`);
+
+function amendmentRows(map, checks, docs) {
+  const byLaw = Map.groupBy(docs, (d) => d.law);
+  const rows = [];
+  const add = (law, doc) => {
+    rows.push([law, "", doc.id]);
+    for (const article of new Set(quotedArticles(doc, law))) rows.push([law, article, doc.id]);
+  };
+  for (const law of map.laws) {
+    for (const name of checks[law.id]?.pending ?? []) {
+      const amending = map.laws.find((l) => l.name === name);
+      for (const doc of byLaw.get(amending?.id) ?? []) if (doc.text.split("\n").some(isQuoted)) add(law.id, doc);
+    }
+  }
+  for (const doc of docs) {
+    const collection = (map.collections ?? []).find((c) => doc.law.startsWith(`${c.id}/`));
+    const cited = collection && /((?:Resolução|Ato(?: Técnico)? Conjunto|Portaria Conjunta) [\w/ -]*?n[º°o] \d+), de [^,]*?de (\d{4}),? passam? a vigorar/iu.exec(doc.text.slice(0, 600));
+    const law = cited && `${collection.id}/${slug(cited[1])}-${cited[2]}`;
+    if (law && law !== doc.law && byLaw.has(law)) add(law, doc);
+  }
+  return rows;
+}
+
+function stateOf(entry, check, documents) {
+  if (check?.needs_ocr) return "missing: scanned PDF";
+  if (!documents) return entry.auto === false ? "missing: manual source" : "missing: not fetched";
+  if (check?.error) return "last check failed";
+  return "available";
+}
+
+function sourceRows(map, checks, docs) {
+  return [...map.laws, ...(map.collections ?? [])].map((entry) => {
+    const check = checks[entry.id];
+    const documents = docs.filter((d) => d.law === entry.id || d.law.startsWith(`${entry.id}/`)).length;
+    return {
+      id: entry.id, name: entry.name, applies_to: entry.applies_to ?? null, url: entry.url, state: stateOf(entry, check, documents),
+      checked_at: check?.checked_at ?? null, pending: check?.pending ?? [], warning: entry.warning ?? null, documents,
+    };
+  });
+}
+
+export function buildIndex(root) {
+  const checks = readState(root);
+  const docs = [...lawDocs(root), ...updateDocs(root)];
+  const statements = SCHEMA.map((sql) => ({ sql, params: [] }));
+  const add = (sql, ...params) => statements.push({ sql, params });
+  docs.forEach((d, i) => {
+    add(
+      "INSERT INTO docs VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      i + 1, d.id, d.kind, d.law, d.title, d.hierarchy, d.applies_to, d.url, d.date, d.repealed ? 1 : 0, weightOf(d), JSON.stringify(d.meta), d.text,
+    );
+    add("INSERT INTO docs_fts (rowid, title, hierarchy, text) VALUES (?, ?, ?, ?)", i + 1, d.title, d.hierarchy, d.text);
+    for (const target of new Set(d.links)) add("INSERT INTO links VALUES (?, ?)", d.id, target);
+  });
+  const map = readMap(root);
+  for (const row of amendmentRows(map, checks, docs)) add("INSERT OR IGNORE INTO amendments VALUES (?, ?, ?)", ...row);
+  for (const s of sourceRows(map, checks, docs)) {
+    add("INSERT INTO sources VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", s.id, s.name, s.applies_to, s.url, s.state, s.checked_at, JSON.stringify(s.pending), s.warning, s.documents);
+  }
+  add("INSERT INTO info VALUES (?, ?)", "gazette_read_until", checks.dou?.read_until ?? null);
+  return { statements, documents: docs.length };
+}

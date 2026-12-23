@@ -71,3 +71,10 @@ test("a regulation keeps the LC 214 article it details", () => {
   const { files } = convert('<body><p>Art. 1º Regra. <a href="../../../leis/lcp/lcp214.htm#art7a">(Art. 7º-A da LC 214)</a></p></body>', law);
   assert.match(files.get("art-001.md"), /related:\n  - "lc-214-2025\/art-007-a"/);
 });
+
+test("the ISS service list becomes an annex", () => {
+  const { files, summary } = convert(page('<p>Art. 1º Um.</p>').replace("</body>", "<p>Lista de serviços anexa à Lei Complementar nº 116, de 31 de julho de 2003.</p><p>1 – Serviços de informática e congêneres.</p><p><strike>1.02 – Velho.</strike></p></body>"), law);
+  assert.equal(summary.annexes, 1);
+  assert.match(files.get("annex-01.md"), /Lista de serviços\n[\s\S]*1 – Serviços de informática/);
+  assert.doesNotMatch(files.get("annex-01.md"), /Velho|FULANO/);
+});

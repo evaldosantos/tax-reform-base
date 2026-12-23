@@ -5,7 +5,7 @@ origin: "STF, ADIs 8.053 and 8.071 (manual entry)"
 source: "https://cnm.org.br/comunicacao/noticias/stf-adia-para-1o-de-marco-de-2027-cobranca-da-cbs-do-ibs-e-do-imposto-seletivo-confira-as-orientacoes-da-cnm"
 priority: "high"
 reviewed: false
-affects: ["lc-214-2025", "decreto-12955-2026", "mp-1399-2026", "senado-61-2026"]
+affects: ["lc-214-2025", "decreto-12955-2026", "mp-1399-2026", "senado-61-2026", "lei-10637-2002", "lei-10833-2003"]
 ---
 
 # STF approves agreement postponing collection to March 1, 2027

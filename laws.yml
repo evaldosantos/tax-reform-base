@@ -92,6 +92,32 @@ laws:
     expects: LEI COMPLEMENTAR Nº 238
     amends: [lc-123-2006]
 
+  - id: lc-87-1996
+    name: Lei Complementar nº 87/1996
+    role: National ICMS law (Lei Kandir)
+    url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp87.htm
+    expects: LEI COMPLEMENTAR Nº 87
+
+  - id: lc-116-2003
+    name: Lei Complementar nº 116/2003
+    role: National ISS law, with the list of taxed services
+    url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm
+    expects: LEI COMPLEMENTAR Nº 116
+
+  - id: lei-10637-2002
+    name: Lei nº 10.637/2002
+    role: Non-cumulative PIS
+    url: https://www.planalto.gov.br/ccivil_03/leis/2002/l10637.htm
+    expects: "10.637"
+    warning: PIS is being replaced by the CBS. Check the updates for the end date.
+
+  - id: lei-10833-2003
+    name: Lei nº 10.833/2003
+    role: Non-cumulative Cofins
+    url: https://www.planalto.gov.br/ccivil_03/leis/2003/l10.833.htm
+    expects: "10.833"
+    warning: Cofins is being replaced by the CBS. Check the updates for the end date.
+
   - id: senado-61-2026
     name: Resolução do Senado Federal nº 61/2026
     role: "CBS reference rate for 2027 (10.5%)"

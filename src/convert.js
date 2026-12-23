@@ -6,6 +6,7 @@ const BREAK = "\u0001";
 
 const ARTICLE = /^Art\.?\s*(\d{1,3}(?:\.\d{3})*|\d+)\s*(?:\.?\s*[ºo°])?\s*(?:-\s*([A-Z])(?![a-zà-ú]))?(?!\d)(?!\s*(?:,|\p{Ll}))/u;
 const ANNEX = /^ANEXO\s+([IVXLC]+|ÚNICO)\b/u;
+const SERVICE_LIST = /^(Lista de serviços) anexa\b/iu;
 const HEADING = /^(LIVRO|T[ÍI]TULO|CAP[ÍI]TULO|SE[ÇC][ÃA]O|SUBSE[ÇC][ÃA]O)\s+([IVXLC]+(?:-[A-Z])?|ÚNICA|ÚNICO)\b\s*[-–—]?\s*(.*)$/iu;
 const LABEL = /^(Art\.?\s*\d+\s*[ºo°]?(?:-[A-Z](?![a-zà-ú]))?|§\s*\d+\s*[ºo°]?(?:-[A-Z](?![a-zà-ú]))?|Parágrafo único|ANEXO\s+[IVXLC]+|[IVXLCDM]+(?:-[A-Z])?(?=\s*[-–—])|[a-z]\)|\d+\.(?=\s))/u;
 const REPEAL_NOTE = /\((?:Revogad|Suprimid)[^)]*\)/u;
@@ -194,6 +195,13 @@ export function structure(blocks) {
     if (!annex && doc.articles.length && /^Brasília,\s/.test(b.text) && !insideQuote) {
       signed = true;
       active = null;
+      continue;
+    }
+    const serviceList = signed && !annex && SERVICE_LIST.exec(b.text);
+    if (serviceList) {
+      annex = 1;
+      active = { label: "Lista de serviços", number: "1", blocks: [b] };
+      doc.annexes.push(active);
       continue;
     }
     if (signed && !annex) continue;

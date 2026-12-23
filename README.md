@@ -77,6 +77,26 @@ State and municipal gazettes are not read automatically.
 | `consolidated_through` | How far the official text already includes amendments |
 | `warning` | What is missing or needs care |
 
+## MCP server
+
+Lets Claude search the base. It runs on your computer and builds its index from the local files at startup.
+
+| Tool | What it does |
+| --- | --- |
+| `search` | Finds articles and updates by topic, with links, warnings and the date of the last check |
+| `get_article` | Opens the full text of up to 8 articles, annexes or updates |
+| `coverage` | Lists the sources, where they apply and what is missing |
+
+Add it to Claude Code, from the project folder:
+
+```bash
+claude mcp add tax-reform -- node --no-warnings "$PWD/mcp/local.js"
+```
+
+After a `git pull`, start a new session to load the new texts.
+
+When an act changes a law and the official text does not include it yet, the server shows the amendment next to the affected article.
+
 ## Folders
 
 - `base/`: law texts. Changes only through pull requests.
