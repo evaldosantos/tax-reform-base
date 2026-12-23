@@ -95,19 +95,7 @@ claude mcp add tax-reform -- node --no-warnings "$PWD/mcp/local.js"
 
 After a `git pull`, start a new session to load the new texts.
 
-### On Cloudflare
-
-The same server runs as a Worker, with the index in a D1 database. Every request needs the token.
-
-```bash
-npx wrangler@4.177.0 login
-npx wrangler@4.177.0 d1 create tax-reform-base    # copy the id to wrangler.jsonc
-npm run publish-index                             # sends only what changed
-npx wrangler@4.177.0 deploy
-npx wrangler@4.177.0 secret put MCP_TOKEN
-```
-
-The address is `https://tax-reform-base.<your-subdomain>.workers.dev/mcp`, with the header `Authorization: Bearer <token>`.
+The same server also runs on Cloudflare Workers, with token access. See [SETUP.md](SETUP.md).
 
 When an act changes a law and the official text does not include it yet, the server shows the amendment next to the affected article.
 
@@ -133,17 +121,16 @@ The IBS regulation (Resolução CGIBS 6) is the **original** April text. Its cha
 
 ## On GitHub
 
-1. Push the project, including `package-lock.json`.
-2. In Settings > Secrets and variables > Actions, create `INLABS_EMAIL` and `INLABS_PASSWORD`.
-3. In Settings > Actions > General, enable "Allow GitHub Actions to create and approve pull requests".
-4. In Actions, run "Update base" with the "Run workflow" button. Choose `all`, `reform` or `local`.
+[SETUP.md](SETUP.md) explains, step by step, how to run your own copy on GitHub and Cloudflare.
 
-It then runs on its own, in Fortaleza time:
+The updates run on their own, in Fortaleza time:
 
 | Scope | When | Pull request branch |
 | --- | --- | --- |
 | `reform`: `laws.yml` and the official gazette | Every day, 6:17 a.m. | `update/reform` |
 | `local`: Ceará and the metropolitan area | Mondays, 6:47 a.m. | `update/local` |
+
+Each run and each merge also publishes the changes to Cloudflare.
 
 Sources marked `auto: false` and scanned PDFs are never updated by the workflow.
 
