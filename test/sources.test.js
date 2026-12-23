@@ -23,7 +23,7 @@ test("PDF: splits articles, rebuilds the º and does not mistake a reference for
 });
 
 test("a scanned PDF is rejected instead of becoming an empty file", async () => {
-  await assert.rejects(pdfBlocks(fixture("scanned.pdf")), /OCR/);
+  await assert.rejects(pdfBlocks(fixture("scanned.pdf")), { code: "NEEDS_OCR" });
 });
 
 test("accents: undeclared windows-1252 and UTF-8", () => {

@@ -48,7 +48,7 @@ export async function pdfBlocks(bytes) {
     pages.push(pageRows(content.items.filter((i) => "str" in i)));
   }
   const total = pages.flat().reduce((s, l) => s + l.text.length, 0);
-  if (total < 40 * pages.length) throw new Error("PDF has no text (probably scanned); it needs OCR");
+  if (total < 40 * pages.length) throw Object.assign(new Error("PDF has no text (probably scanned); it needs OCR"), { code: "NEEDS_OCR" });
 
   const counts = new Map();
   const edges = (p) => [...p.slice(0, 3), ...p.slice(-3)];

@@ -14,6 +14,7 @@ const row = (mark, text) => {
   console.log(`${mark.padEnd(9)} ${text}`);
 };
 const markOf = (e, limit = MAX_HOURS) => {
+  if (e?.needs_ocr) return "MANUAL";
   if (!e?.checked_at) return "NEVER";
   if (e.error) return "ERROR";
   if (Date.now() - Date.parse(e.checked_at) > limit * 3600_000) return "STALE";
@@ -25,6 +26,7 @@ const details = (e) => [
   e?.pending?.length && `not yet consolidated: ${e.pending.join(", ")}`,
   e?.not_in_map?.length && `not in map: ${e.not_in_map.join(", ")}`,
   e?.awaiting_review && `${e.awaiting_review} files changed in the last run`,
+  e?.needs_ocr && "scanned PDF, needs OCR",
   e?.error && `last failure: ${e.error}`,
 ].filter(Boolean).join("; ");
 
@@ -35,6 +37,7 @@ for (const n of map.laws) {
 for (const c of map.collections ?? []) {
   const e = state[c.id];
   row(markOf(e), `${c.name}: ${e?.acts ? `${Object.keys(e.acts).length} acts; ` : ""}${details(e) || "not fetched yet"}`);
+  for (const a of Object.values(e?.acts ?? {}).filter((x) => x.needs_ocr)) row("MANUAL", `${a.name}: scanned PDF, read it at ${a.url}`);
 }
 for (const n of map.news ?? []) row(markOf(state[`news-${n.id}`]), `News, ${n.name}: ${details(state[`news-${n.id}`]) || "not fetched yet"}`);
 

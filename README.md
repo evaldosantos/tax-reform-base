@@ -92,7 +92,7 @@ The IBS regulation (Resolução CGIBS 6) is the **original** April text. Its cha
 - **STALE:** the last check is too old
 - **ERROR:** the last run failed; the base keeps the previous version
 - **NEVER:** not fetched yet
-- **MANUAL:** no automatic fetch
+- **MANUAL:** no automatic fetch, or a scanned PDF that needs OCR
 
 `NOT IN MAP`, in the `update` output, points to a recent law that changed the text and is missing from `laws.yml`.
 
@@ -101,12 +101,19 @@ The IBS regulation (Resolução CGIBS 6) is the **original** April text. Its cha
 1. Push the project, including `package-lock.json`.
 2. In Settings > Secrets and variables > Actions, create `INLABS_EMAIL` and `INLABS_PASSWORD`.
 3. In Settings > Actions > General, enable "Allow GitHub Actions to create and approve pull requests".
-4. In Actions, run "Update base" with the "Run workflow" button.
+4. In Actions, run "Update base" with the "Run workflow" button. Choose `all`, `reform` or `local`.
 
-It then runs every day at 6:17 a.m. Fortaleza time, and fetches local sources on Mondays at 6:47 a.m.
+It then runs on its own, in Fortaleza time:
+
+| Scope | When | Pull request branch |
+| --- | --- | --- |
+| `reform`: `laws.yml` and the official gazette | Every day, 6:17 a.m. | `update/reform` |
+| `local`: Ceará and the metropolitan area | Mondays, 6:47 a.m. | `update/local` |
+
+Sources marked `auto: false` and scanned PDFs are never updated by the workflow.
 
 ## Limits
 
 - PDF tables come out as rows separated by `|` and need checking.
-- Scanned PDFs are rejected: they need OCR.
+- Scanned PDFs are not converted: they need OCR. They show up as MANUAL and do not fail the run.
 - ICMS and ISS are not covered outside Ceará and the Fortaleza metropolitan area.

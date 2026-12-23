@@ -32,6 +32,13 @@ laws:
     expects: LEI COMPLEMENTAR Nº 242
     amends: [lc-214-2025]
 
+  - id: lc-239-2026
+    name: Lei Complementar nº 239/2026
+    role: Budget management law; also amends LC 235
+    url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm
+    expects: LEI COMPLEMENTAR Nº 239
+    amends: [lc-235-2026]
+
   - id: decreto-12955-2026
     name: Decreto nº 12.955/2026
     role: CBS regulation
@@ -52,6 +59,13 @@ laws:
     expects: DECRETO Nº 13.194
     amends: [decreto-12955-2026]
 
+  - id: decreto-13133-2026
+    name: Decreto nº 13.133/2026
+    role: Amends the CBS regulation (fuel and biofuel rates)
+    url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13133.htm
+    expects: DECRETO Nº 13.133
+    amends: [decreto-12955-2026]
+
   - id: mp-1399-2026
     name: Medida Provisória nº 1.399/2026
     role: Selective Tax rates for 2027 (must be converted into law)
@@ -63,6 +77,20 @@ laws:
     role: Micro and small business statute (Simples Nacional)
     url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm
     expects: LEI COMPLEMENTAR Nº 123
+
+  - id: lc-216-2025
+    name: Lei Complementar nº 216/2025
+    role: Export credit program for small businesses; amends LC 123
+    url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp216.htm
+    expects: LEI COMPLEMENTAR Nº 216
+    amends: [lc-123-2006]
+
+  - id: lc-238-2026
+    name: Lei Complementar nº 238/2026
+    role: Raises the MEI revenue cap and employee limit; amends LC 123
+    url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm
+    expects: LEI COMPLEMENTAR Nº 238
+    amends: [lc-123-2006]
 
   - id: senado-61-2026
     name: Resolução do Senado Federal nº 61/2026

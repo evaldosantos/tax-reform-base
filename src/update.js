@@ -32,6 +32,13 @@ const now = () => new Date().toISOString();
 let failures = 0;
 
 function fail(id, error) {
+  if (error.code === "NEEDS_OCR") {
+    state[id] = { ...state[id], needs_ocr: true };
+    delete state[id].error;
+    delete state[id].error_at;
+    console.log(`MANUAL ${id}: ${error.message}`);
+    return;
+  }
   failures++;
   state[id] = { ...state[id], error: error.message, error_at: now() };
   console.error(`FAIL  ${id}: ${error.message}`);
@@ -96,6 +103,10 @@ for (const c of collectionTargets) {
     let changed = 0;
     for (const act of acts) {
       const folder = join(opts.root, "base", c.id, act.id);
+      if (previous[act.id]?.needs_ocr && previous[act.id].url === act.url && !opts.force) {
+        record[act.id] = previous[act.id];
+        continue;
+      }
       const ready = existsSync(folder) && readdirSync(folder).length > 0;
       if (ready && previous[act.id]?.url === act.url && !previous[act.id].error && !opts.force) {
         record[act.id] = previous[act.id];
@@ -110,6 +121,11 @@ for (const c of collectionTargets) {
         console.log(`ok    ${c.id}/${act.id}: ${summary.articles || "no"} articles`);
         for (const a of summary.warnings) console.log(`      warning: ${a}`);
       } catch (error) {
+        if (error.code === "NEEDS_OCR") {
+          record[act.id] = { name: act.name, url: act.url, needs_ocr: true };
+          console.log(`MANUAL ${c.id}/${act.id}: ${error.message}`);
+          continue;
+        }
         record[act.id] = { name: act.name, url: act.url, error: error.message };
         errors.push(`${act.name}: ${error.message}`);
       }

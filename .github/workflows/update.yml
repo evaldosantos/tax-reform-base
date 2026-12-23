@@ -6,10 +6,11 @@ on:
     - cron: "47 9 * * 1"
   workflow_dispatch:
     inputs:
-      local:
-        description: Fetch Ceará and the Fortaleza metropolitan area
-        type: boolean
-        default: false
+      scope:
+        description: What to update
+        type: choice
+        options: [all, reform, local]
+        default: all
 
 permissions:
   contents: write
@@ -22,8 +23,15 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        scope: ${{ fromJSON(github.event_name == 'schedule' && (github.event.schedule == '47 9 * * 1' && '["local"]' || '["reform"]') || inputs.scope == 'all' && '["reform","local"]' || format('["{0}"]', inputs.scope)) }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -35,7 +43,7 @@ jobs:
         id: fetch
         continue-on-error: true
         run: |
-          if [ "${{ github.event.schedule }}" = "47 9 * * 1" ] || [ "${{ inputs.local }}" = "true" ]; then
+          if [ "${{ matrix.scope }}" = "local" ]; then
             status=0
             npm run update -- --group ceara || status=1
             npm run update -- --group rmf || status=1
@@ -45,6 +53,7 @@ jobs:
 
       - name: Read the official gazette
         id: dou
+        if: matrix.scope == 'reform'
         continue-on-error: true
         env:
           INLABS_EMAIL: ${{ secrets.INLABS_EMAIL }}
@@ -56,14 +65,14 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add checks.json updates
-          git diff --cached --quiet || (git commit -m "Check of $(date -u +%F)" && git push)
+          git diff --cached --quiet || (git commit -m "Check of $(date -u +%F) (${{ matrix.scope }})" && git push)
 
       - name: Open pull request
         uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1
         with:
-          branch: update/base
-          commit-message: Update law texts
-          title: Update law texts
+          branch: update/${{ matrix.scope }}
+          commit-message: "Update law texts (${{ matrix.scope }})"
+          title: "Update law texts (${{ matrix.scope }})"
           body: Compare the diff with the official source before approving.
           add-paths: base
           delete-branch: true
