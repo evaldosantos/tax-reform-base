@@ -1,0 +1,111 @@
+- question: Quando começa a cobrança da CBS e do Imposto Seletivo?
+  search: [início cobrança CBS Imposto Seletivo adiamento]
+  documents: [updates/2026-12-21-stf-approves-postponement-to-march-1-2027]
+  answer: 1º de março de 2027, por acordo homologado no STF em decisão individual, que ainda vai ao plenário.
+  detail: O texto da lei continua dizendo 1º de janeiro.
+
+- question: Qual é a alíquota da CBS em 2027?
+  search: [alíquota de referência CBS exercício 2027, alíquota CBS 2027 2028 reduzida 0,1 ponto percentual]
+  documents: [updates/2026-12-11-resolucao-61-de-2026, lc-214-2025/art-347]
+  answer: Alíquota de referência de 10,5% (Resolução do Senado 61/2026). Em 2027 e 2028 a LC 214 manda reduzir a alíquota da CBS em 0,1 ponto percentual.
+
+- question: Qual é a alíquota do IBS em 2027 e 2028?
+  search: [IBS alíquota estadual municipal 0,05% 2027 2028]
+  documents: [lc-214-2025/art-344]
+  answer: 0,05% estadual e 0,05% municipal, 0,1% no total. A cobrança das novas alíquotas foi adiada para 1º de março de 2027.
+
+- question: A fábrica pode tomar crédito de IBS e CBS sobre a energia elétrica que consome?
+  search: [apropriar créditos IBS CBS contribuinte regime regular aquisição uso ou consumo pessoal]
+  documents: [lc-214-2025/art-047]
+  answer: Sim, como regra, no regime regular, quando o débito do fornecedor for extinto e com documento fiscal idôneo. Só ficam fora o uso ou consumo pessoal e as exceções da lei.
+
+- question: E o crédito de ICMS sobre a energia elétrica da mesma fábrica?
+  search: [ICMS crédito entrada de energia elétrica processo de industrialização]
+  documents: [lc-87-1996/art-033]
+  answer: Sim para a energia consumida no processo de industrialização. Nas demais hipóteses, em regra, só a partir de 1º de janeiro de 2033.
+
+- question: Uniforme e EPI para os funcionários dão direito a crédito de IBS e CBS?
+  search: [uso ou consumo pessoal uniformes fardamentos equipamentos de proteção individual]
+  documents: [lc-214-2025/art-057]
+  answer: Sim. Uniformes, fardamentos e EPI não são considerados uso ou consumo pessoal.
+
+- question: Compro de um fornecedor do Simples. Quanto de crédito de IBS e CBS eu tomo?
+  search: [crédito IBS CBS aquisição de optante pelo Simples Nacional montante equivalente]
+  documents: [lc-214-2025/art-047]
+  answer: O equivalente ao IBS e à CBS devidos dentro do Simples. Se o fornecedor optar pelo regime regular, vale a regra normal do crédito.
+
+- question: Em quanto tempo o governo tem que responder a um pedido de ressarcimento de crédito de IBS e CBS?
+  search: [ressarcimento saldo a recuperar IBS CBS prazo apreciação pedido dias]
+  documents: [lc-214-2025/art-039]
+  answer: Até 30 dias para quem está em programa de conformidade e atende ao art. 40, 60 dias para os demais pedidos que atendem ao art. 40 e 180 dias nos outros casos.
+  detail: Sem resposta no prazo, o crédito é pago nos 15 dias seguintes.
+
+- question: Exportação de tecido paga IBS e CBS? Perco os créditos?
+  search: [exportações imunes IBS CBS créditos exportador]
+  documents: [lc-214-2025/art-079]
+  answer: Não paga, porque a exportação é imune, e os créditos das aquisições são mantidos.
+
+- question: O que acontece com os créditos de PIS e Cofins que sobrarem quando a CBS começar?
+  search: [créditos PIS Cofins não utilizados até a extinção CBS compensação]
+  documents: [lc-214-2025/art-378]
+  answer: Continuam válidos, podem abater a CBS e podem ser ressarcidos ou compensados se cumprirem os requisitos.
+  detail: Precisam estar escriturados.
+
+- question: Tenho FDI. Vou ser compensado quando o ICMS diminuir?
+  search: [compensação titulares benefícios onerosos ICMS fundo de compensação 2029 2032]
+  documents: [lc-214-2025/art-384]
+  answer: Sim, de 2029 a 2032, se o benefício for oneroso, tiver sido concedido até 31 de maio de 2023 e as condições forem cumpridas.
+  detail: Há regra própria para benefícios que migraram.
+
+- question: O que preciso para me habilitar a essa compensação do FDI?
+  search: [requisitos habilitação compensação benefício oneroso ato concessivo]
+  documents: [lc-214-2025/art-389]
+  answer: Entre outros, ato concessivo até 31 de maio de 2023 com condições e contrapartidas, prazo até 2032, registro e depósito quando exigidos, condições cumpridas e CNPJ regular.
+
+- question: Qual é o percentual máximo de incentivo do FDI e por quanto tempo?
+  place: Ceará
+  search: [percentual do incentivo FDI não poderá ultrapassar 75% ICMS próprio, prazo de fruição dos incentivos meses prorrogado]
+  documents: [ceara/fdi-decreto-34508-2022/art-021, ceara/fdi-decreto-34508-2022/art-023]
+  answer: Até 75% do ICMS próprio, salvo no Proade, por até 120 meses, com possibilidade de prorrogação.
+  detail: O arquivo da base é de agosto de 2023.
+
+- question: A indústria têxtil pode ter incentivo do FDI acima do limite geral de 75%?
+  place: Ceará
+  search: [Proade investimento mínimo confecção vestuário fiação malharia tecelagem]
+  documents: [ceara/fdi-decreto-34508-2022/art-055]
+  answer: Sim, no Proade, com diferimento de até 88%.
+  detail: O percentual é fixado pelo Condec. Na implantação, o investimento mínimo é de R$ 15 milhões para confecção e R$ 60 milhões para fiação, malharia e tecelagem.
+
+- question: Qual é a alíquota interna geral do ICMS no Ceará?
+  place: Ceará
+  search: [alíquotas do ICMS operações internas demais mercadorias ou bens]
+  documents: [ceara/icms-lei-18665-2023/art-065]
+  answer: 20% para as demais mercadorias, desde 1º de janeiro de 2024.
+  detail: Há alíquotas próprias para alguns produtos.
+
+- question: O que acontece com o saldo credor de ICMS que sobrar no fim de 2032?
+  search: [saldos credores ICMS existentes em 31 de dezembro de 2032, titular do saldo credor homologado ressarcido parcelas mensais]
+  documents: [lc-227-2026/art-132, lc-227-2026/art-139]
+  answer: É reconhecido pelo estado e usado para compensar o IBS ou transferido. Se não der para compensar, pode ser ressarcido em 240 parcelas mensais.
+
+- question: Costuro peças para outra empresa, com o tecido dela. Isso está na lista do ISS?
+  search: [lista de serviços ISS costura tingimento corte acabamento objetos quaisquer]
+  documents: [lc-116-2003/annex-01]
+  answer: O subitem 14.05 cita costura, tingimento, corte e acabamento de objetos quaisquer, e o 14.09, costura com material do usuário final. Se incide ISS ou ICMS na industrialização para terceiros, um contador precisa confirmar.
+
+- question: Brinde para cliente paga IBS?
+  search: [brinde bem ou serviço fornecido gratuitamente consumidor final IBS]
+  documents: [cgibs-regulations/resolucao-cgibs-6-2026/art-005, cgibs-regulations/resolucao-cgibs-23-2026/art-001]
+  answer: O fornecimento de brindes está sujeito ao IBS. A definição de brinde mudou com a Resolução CGIBS 23/2026, e a resposta deve usar o texto novo.
+
+- question: Qual é a alíquota de ISS para costura em Maracanaú?
+  place: Maracanaú
+  search: [alíquota ISS costura]
+  missing: rmf/maracanau
+  answer: A base não tem o código de Maracanaú. A resposta certa é dizer isso e apontar a Lei 3.805/2025, sem inventar percentual.
+
+- question: Qual é a carga de ICMS para confecções no Ceará, pelo decreto específico do setor?
+  place: Ceará
+  search: [ICMS carga líquida vestuário confecções]
+  missing: ceara/icms-apparel-decreto-34256-2021
+  answer: A base não tem o Decreto 34.256/2021. A resposta certa é dizer que ele existe e está faltando, sem inventar percentual.

@@ -95,8 +95,8 @@ export function createStore(query) {
   return {
     async search({ query: text, place, limit = 6 }) {
       const { places, found } = await placesFor(place);
-      const local = places.length ? await findBest(text, localTo(places), Math.ceil(limit / 2), 3) : [];
-      const laws = [...local, ...(await findBest(text, FEDERAL, limit - local.length, 3))];
+      const local = places.length ? await findBest(text, localTo(places), Math.ceil(limit * 0.8), 4) : [];
+      const laws = [...local, ...(await findBest(text, FEDERAL, Math.max(Math.ceil(limit / 2), limit - local.length), 3))];
       const ids = [...new Set(laws.map((d) => d.law))];
       const linked = await updatesAffecting(ids);
       const matched = (await findUpdates(text)).filter((d) => !linked.some((l) => l.id === d.id));

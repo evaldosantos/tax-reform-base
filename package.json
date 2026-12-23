@@ -11,7 +11,9 @@
     "dou": "node src/dou.js",
     "status": "node src/status.js",
     "mcp": "node --no-warnings mcp/local.js",
-    "publish-index": "node mcp/publish.js",
+    "publish-index": "npm run eval && node mcp/publish.js",
+    "eval": "node --no-warnings eval/run.js",
+    "eval:answers": "node --no-warnings eval/answers.js",
     "test": "node --test"
   },
   "dependencies": {

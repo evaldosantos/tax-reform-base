@@ -6,6 +6,7 @@ import { findPdf, readCollection, readNews } from "./collections.js";
 import { extractBlocks, build } from "./convert.js";
 import { saveState, saveUpdate, saveFolder, readState, readMap } from "./state.js";
 import { pdfBlocks } from "./pdf.js";
+import { NOT_READ, fillUnread } from "./news.js";
 
 const { values: opts } = parseArgs({
   options: { only: { type: "string" }, group: { type: "string" }, file: { type: "string" }, force: { type: "boolean", default: false }, root: { type: "string", default: "." } },
@@ -150,9 +151,10 @@ for (const n of newsTargets) {
     const seen = new Set(state[id]?.seen ?? []);
     const fresh = items.filter((i) => !seen.has(i.link));
     for (const i of fresh) {
-      saveUpdate(opts.root, { date: now().slice(0, 10), title: i.title, origin: n.name, source: i.link, text: "New item on the official page. Read the source and check whether it changes any law or deadline." });
+      saveUpdate(opts.root, { date: now().slice(0, 10), title: i.title, origin: n.name, source: i.link, text: NOT_READ });
       console.log(`NEW   ${n.name}: ${i.title}`);
     }
+    for (const r of await fillUnread(opts.root, n.name, download)) console.log(r.error ? `WAIT  ${r.name}: ${r.error}; will try again in the next run` : `ok    ${r.name}: text saved`);
     state[id] = { checked_at: now(), seen: [...new Set([...seen, ...items.map((i) => i.link)])].slice(-300) };
   } catch (error) {
     fail(id, error);

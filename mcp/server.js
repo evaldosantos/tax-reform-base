@@ -24,6 +24,7 @@ const lawEntry = (d) => lines(
   d.applies_to && `Applies only to: ${d.applies_to}`,
   d.hierarchy && `Section: ${d.hierarchy}`,
   d.meta.amended_by?.length && `Text already includes changes by: ${d.meta.amended_by.join(", ")}`,
+  d.meta.replaced_by && `REPLACED BY: ${d.meta.replaced_by}. Use the new law and cite this one only for history.`,
   `Link: ${d.url}`,
   d.excerpt && `Excerpt: ${d.excerpt.replace(/\s+/g, " ")}`,
 );
@@ -64,7 +65,7 @@ export function createServer(query) {
     inputSchema: {
       query: z.string().min(2).max(300).describe("Keywords in Portuguese, e.g. 'crédito energia elétrica uso e consumo'"),
       place: z.string().max(80).optional().describe("Ceará or a municipality in the Fortaleza metropolitan area, to include ICMS, FDI or ISS rules"),
-      limit: z.number().int().min(1).max(12).optional().describe("Number of law articles, default 6"),
+      limit: z.number().int().min(1).max(12).optional().describe("Number of law articles, default 6. With a place, local rules may add a few more"),
     },
     annotations: readOnly("Search tax reform base"),
   }, async (input) => {

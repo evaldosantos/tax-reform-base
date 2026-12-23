@@ -20,6 +20,10 @@ const law = (path, fields, title, text) => put(`base/${path}.md`, `---\nlaw: "${
 put("laws.yml", `laws:
   - {id: lc-1-2025, name: "Lei Complementar nº 1/2025", url: "https://example.gov.br/1"}
   - {id: lc-2-2026, name: "Lei Complementar nº 2/2026", url: "https://example.gov.br/2", amends: [lc-1-2025]}
+  - {id: mp-3-2026, name: "Medida Provisória nº 3/2026", url: "https://example.gov.br/3", replaced_by: lei-4-2026}
+  - {id: lei-4-2026, name: "Lei nº 4/2026", url: "https://example.gov.br/4"}
+  - {id: mp-5-2026, name: "Medida Provisória nº 5/2026", url: "https://example.gov.br/5", replaced_by: lei-6-2026}
+  - {id: lei-6-2026, name: "Lei nº 6/2026", url: "https://example.gov.br/6"}
 collections:
   - {id: acts, name: Acts, url: "https://example.gov.br/acts"}
 `);
@@ -38,6 +42,11 @@ law("lc-2-2026/art-001", 'article: "1"\n', "Lei Complementar nº 2/2026, art. 1"
 law("rmf/a/art-001", 'article: "1"\napplies_to: "Municipality of Eusébio"\n', "Tax Code A, art. 1", "Art. 1º O crédito do ISS segue esta lei.");
 law("acts/resolucao-cgibs-6-2026/art-005", 'article: "5"\n', "RESOLUÇÃO CGIBS Nº 6, art. 5", "Art. 5º Brinde é tributado.");
 law("acts/resolucao-cgibs-23-2026/art-001", 'article: "1"\n', "RESOLUÇÃO CGIBS Nº 23, art. 1", "Art. 1º A Resolução CGIBS nº 6, de 30 de abril de 2026, passa a vigorar com as seguintes alterações:\n\n> “Art. 5º.......\n\n> § 1º Brinde novo.” (NR)");
+law("mp-3-2026/art-001", 'article: "1"\n', "Medida Provisória nº 3/2026, art. 1", "Art. 1º O fator de conversão das bebidas é 1,23.");
+law("lei-4-2026/art-019", 'article: "19"\n', "Lei nº 4/2026, art. 19", "Art. 19. O fator de conversão das bebidas é 1,23, nos termos desta Lei.");
+law("mp-5-2026/art-001", 'article: "1"\n', "Medida Provisória nº 5/2026, art. 1", "Art. 1º Fumígenos.");
+for (const n of [1, 2, 3, 4, 5, 6]) law(`rmf/a/art-01${n}`, `article: "1${n}"\napplies_to: "Municipality of Eusébio"\n`, `Tax Code A, art. 1${n}`, `Art. 1${n}. Incentivo municipal de turismo, faixa ${n}.`);
+law("lc-1-2025/art-020", 'article: "20"\n', "Lei Complementar nº 1/2025, art. 20", "Art. 20. Incentivo federal de turismo.");
 put("updates/2026-12-21-x.md", '---\ndate: "2026-12-21"\ntitle: "Prazo adiado"\norigin: "STF"\nsource: "https://example.gov.br/stf"\npriority: "high"\nreviewed: false\naffects: ["lc-1-2025"]\n---\n\n# Prazo adiado\n\nCobrança adiada.\n');
 
 let client;
@@ -101,4 +110,16 @@ test("only changed documents are published again", () => {
 
 test("coverage lists what is missing", async () => {
   assert.match((await call("coverage")).text, /Municipality of Maracanaú[\s\S]*missing: manual source/);
+});
+
+test("a replaced law comes after the new one and says so, but only when the new one is in the base", async () => {
+  const { text } = await call("search", { query: "fator de conversão das bebidas" });
+  assert.match(text, /lei-4-2026\/art-019[\s\S]*mp-3-2026\/art-001[\s\S]*REPLACED BY: Lei nº 4\/2026 \(lei-4-2026\)/);
+  assert.doesNotMatch((await call("search", { query: "fumígenos" })).text, /REPLACED BY/);
+});
+
+test("a place gets more local rules without losing the federal ones", async () => {
+  const { text } = await call("search", { query: "incentivo de turismo", place: "Eusébio" });
+  assert.equal(text.match(/id: rmf\/a\/art-01/g).length, 4);
+  assert.match(text, /lc-1-2025\/art-020/);
 });

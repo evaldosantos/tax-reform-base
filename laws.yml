@@ -68,9 +68,17 @@ laws:
 
   - id: mp-1399-2026
     name: Medida Provisória nº 1.399/2026
-    role: Selective Tax rates for 2027 (must be converted into law)
+    role: Selective Tax rates for 2027, converted into Lei nº 15.588/2026
     url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1399.htm
     expects: MEDIDA PROVISÓRIA Nº 1.399
+    replaced_by: lei-15588-2026
+
+  - id: lei-15588-2026
+    name: Lei nº 15.588/2026
+    role: Selective Tax rates for 2027 (Chapter IV, arts. 17 to 34), from the conversion of MP 1.399; also creates the CIDE-Digital
+    url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm
+    expects: LEI Nº 15.588
+    warning: The text says the Selective Tax takes effect on February 2, 2027, but collection was postponed to March 1, 2027. Check the updates.
 
   - id: lc-123-2006
     name: Lei Complementar nº 123/2006

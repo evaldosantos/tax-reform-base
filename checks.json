@@ -566,12 +566,13 @@
     }
   },
   "news-cgibs": {
-    "checked_at": "2026-12-23T19:30:31.791Z",
+    "checked_at": "2026-12-23T23:25:30.066Z",
     "seen": [
       "https://cgibs.gov.br/mni",
       "https://cgibs.gov.br/comite-gestor-do-ibs-publica-portaria-e-instala-comissao-de-etica-formada-por-conselheiros",
       "https://cgibs.gov.br/receita-federal-e-comite-gestor-ampliam-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027",
-      "https://cgibs.gov.br/cgibs-e-receita-federal-informam-ajuste-temporario-no-retorno-do-fechamento-mensal-da-dere"
+      "https://cgibs.gov.br/cgibs-e-receita-federal-informam-ajuste-temporario-no-retorno-do-fechamento-mensal-da-dere",
+      "https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria"
     ]
   },
   "lc-239-2026": {
@@ -1094,5 +1095,19 @@
       "Lei nº 14.596/2023",
       "Lei nº 14.651/2023"
     ]
+  },
+  "lei-15588-2026": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-23T23:42:57.610Z",
+    "changed_at": "2026-12-23T23:42:57.610Z",
+    "awaiting_review": 46,
+    "articles": 40,
+    "annexes": 6,
+    "tables": 14,
+    "repealed": 0,
+    "warnings": [],
+    "pending": [],
+    "amended_by": [],
+    "not_in_map": []
   }
 }

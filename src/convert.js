@@ -253,7 +253,7 @@ function tableMd(rows) {
   const row = (l) => `| ${Array.from({ length: n }, (_, i) => cell(l[i] ?? "")).join(" | ")} |`;
   return [row(rows[0]), `|${" --- |".repeat(n)}`, ...rows.slice(1).map(row)].join("\n");
 }
-const bodyMd = (blocks) =>
+export const bodyMd = (blocks) =>
   blocks.map((b) => (b.type === "table" ? tableMd(b.rows) : b.quoted ? `> ${b.text}` : b.text)).join("\n\n");
 
 const yamlQuote = (v) => JSON.stringify(v);

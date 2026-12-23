@@ -46,7 +46,7 @@ The first run reads the last 15 days. Later runs resume from the last day read. 
 | Constitutional amendment, laws, decrees, provisional measure | Planalto pages (HTML) |
 | IBS regulation, joint acts, ordinances | IBS Steering Committee lists (PDF). New acts are picked up automatically |
 | Federal official gazette (DOU) | INLABS (XML), filtered by the terms in `laws.yml` |
-| Steering Committee news | Each new headline becomes an update |
+| Steering Committee news | Each new item becomes an update, with its full text |
 | Resolução CGSN 140, Senate resolution, technical notes | Manual, with `--file` |
 
 STF rulings have no automatic source: add them to `updates/`.
@@ -70,6 +70,7 @@ State and municipal gazettes are not read automatically.
 | --- | --- |
 | `expects` | Text that must be on the page, so the wrong page is never saved |
 | `amends` | Laws changed by this one |
+| `replaced_by` | Id of the law that took the place of this one. Once it is in the base, the old text drops in the search and shows a notice |
 | `auto: false` | Tracked by hand |
 | `optional: true` | A failure is recorded but does not fail the run |
 | `pdf_link` | Part of the address of the PDF to look for on the page |
@@ -98,6 +99,33 @@ After a `git pull`, start a new session to load the new texts.
 The same server also runs on Cloudflare Workers, with token access. See [SETUP.md](SETUP.md).
 
 When an act changes a law and the official text does not include it yet, the server shows the amendment next to the affected article.
+
+## Evaluation
+
+`eval/questions.yml` has 20 questions in Portuguese, with the expected answer and the article that supports it. The last two ask about texts that are not in the base: the right answer is to say so.
+
+```bash
+npm run eval                          # does the search find the right text? free
+npm run eval:answers -- --only 4,19   # does Claude answer well? uses your Claude plan
+npm run eval:answers                  # all 20
+npm run eval:answers -- --web         # the same questions with web search instead of this server
+```
+
+`eval:answers` needs Claude Code installed and signed in. It asks each question in a clean session that can only use this server, and approves the answer when all of this is true:
+
+- Claude used the server
+- it cited the expected article
+- every quote exists, word for word, in the base
+- a second Claude, which sees only the expected answer, finds the content right
+- the opening conclusion does not contradict the expected answer
+
+`answer` is what a right answer must have. `detail` is good to have: when it is missing, the report shows a warning, but the answer still passes.
+
+`npm run publish-index` runs `npm run eval` first. If a search stops finding the right text, nothing is published and the previous version stays online.
+
+`--web` skips the two questions about missing texts, judges only the content and compares each answer with the last one given through this server. It also counts official sources and tries to find each quote on its page.
+
+The report goes to `eval/results/`. The expected answers still need an accountant: the script checks against them, not against the law.
 
 ## Folders
 

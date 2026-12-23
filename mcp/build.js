@@ -30,14 +30,20 @@ function lawDocs(root) {
   });
 }
 
+function markReplaced(map, docs) {
+  const available = new Set(docs.map((d) => d.law));
+  const replacements = new Map(map.laws.filter((l) => available.has(l.replaced_by)).map((l) => [l.id, `${map.laws.find((n) => n.id === l.replaced_by).name} (${l.replaced_by})`]));
+  return docs.map((d) => (replacements.has(d.law) ? { ...d, meta: { ...d.meta, replaced_by: replacements.get(d.law) } } : d));
+}
+
 function updateDocs(root) {
   const dir = join(root, "updates");
   return markdownIn(dir).map((file) => {
     const { fields, title, text } = readDoc(file);
-    const { date, origin, source, priority = "normal", reviewed = false, affects = [] } = fields;
+    const { date, published, origin, source, priority = "normal", reviewed = false, affects = [] } = fields;
     return {
       id: `updates/${idOf(dir, file)}`, kind: "update", law: "updates", title, hierarchy: "", applies_to: null, url: source,
-      date, repealed: false, meta: { origin, priority, reviewed }, text, links: affects,
+      date: published ?? date, repealed: false, meta: { origin, priority, reviewed }, text, links: affects,
     };
   });
 }
@@ -48,6 +54,7 @@ const isQuoted = (line) => line.startsWith("> ");
 function weightOf(doc) {
   const size = (list) => list.reduce((sum, line) => sum + line.length, 0);
   const all = doc.text.split("\n");
+  if (doc.meta.replaced_by) return 0.35;
   if (doc.text.length > LONG_TEXT) return 0.5;
   return size(all.filter(isQuoted)) > size(all) / 2 ? 0.35 : 1;
 }
@@ -120,7 +127,7 @@ const removeStatements = (id, parts) => [
 export function buildIndex(root, published = []) {
   const checks = readState(root);
   const map = readMap(root);
-  const docs = [...lawDocs(root), ...updateDocs(root)].map((d) => ({ ...d, hash: hashOf(d) }));
+  const docs = [...markReplaced(map, lawDocs(root)), ...updateDocs(root)].map((d) => ({ ...d, hash: hashOf(d) }));
   const before = new Map(published.map((d) => [d.id, d]));
   const now = new Set(docs.map((d) => d.id));
   const changed = docs.filter((d) => before.get(d.id)?.hash !== d.hash);
