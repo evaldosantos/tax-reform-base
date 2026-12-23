@@ -1,0 +1,289 @@
+---
+law: "rmf/fortaleza-regulation"
+applies_to: "Municipality of Fortaleza"
+warning: "Could not confirm how recent the consolidated PDF is."
+annex: "Anexo IX"
+source: "https://www.sefin.fortaleza.ce.gov.br/anexoCT/1243/fwrg5nerd.1p41119/pdf/Regulamento%20do%20C%C3%B3digo%20Tribut%C3%A1rio%20do%20Munic%C3%ADpio%20de%20Fortaleza"
+repealed: false
+amended_by: []
+---
+
+# Regulation of the Fortaleza Tax Code (Decreto nº 13.716/2015), Anexo IX
+
+ANEXO IX - LISTA DE VALORES DE M2 DE TERRENO (Amostra do Anexo)
+
+Logradouro | D. Qdra Valor m2 D. Qdra Valor m2
+
+-------------------------------------------------------------------------------------
+
+9907 RU | (SERVIDAO)CAJAZEIRAS | 63 234 | 20.26
+
+10719 RU | 01 (CJ DIAS MACEDO) | 62 409 | 13.55 | 300
+
+9157 AV | 01 (CJ RES VILA VERDE) | 71 661 | 13.24 71 664 | 13.24
+
+71 666 | 13.24 71 667 | 13.24
+
+71 668 | 16.58 71 748 | 16.58
+
+71 749 | 16.58 71 750 | 16.58
+
+71 751 | 16.58 71 752 | 16.58
+
+71 753 | 16.58 71 754 | 16.58
+
+71 755 | 16.58 71 756 | 16.58
+
+71 757 | 16.58
+
+10828 RU | 01 (CJ SITIO ARATANHA) | 23 235 | 27.14 23 240 | 27.14
+
+10311 AV | 01 (CJ TASSO JEREISSATI) | 56 86 | 14.65 56 90 | 44.04
+
+56 331 | 14.65 56 571 | 14.65
+
+56 578 | 14.65 56 584 | 14.65
+
+9631 RU | 01 (ESPLANADA CASTELAO III) 62 324 | 22.61 62 461 | 22.61
+
+11120 RU | 01 (GRENVILLE) | 64 505 | 20.79 64 506 | 20.79
+
+11307 RU | 01 (LOT BAIRRO NOVO) | 69 275 | 3.93 69 276 | 9.26
+
+69 279 | 9.26 69 280 | 9.26
+
+69 287 | 3.93 69 296 | 3.93
+
+69 320 | 9.26
+
+10381 RU | 01 (LOT BOA VENTURA) | 71 130 | 16.58
+
+31272 RU | 01 (LOT GRANJA PALESTINA) | 71 54 | 16.58 71 972 | 16.58
+
+71 973 | 16.58 71 974 | 16.58
+
+71 976 | 16.58 71 977 | 16.58
+
+71 978 | 16.58 71 979 | 16.58
+
+71 980 | 16.58 71 981 | 16.58
+
+71 982 | 16.58 71 983 | 16.58
+
+71 984 | 16.58 71 985 | 16.58
+
+71 986 | 16.58
+
+31329 RU | 01 (LOT PARAISO) | 72 275 | 16.58 72 277 | 16.58
+
+72 278 | 16.58 72 279 | 16.58
+
+72 280 | 16.58
+
+9975 RU | 01 (LOT RECREIO TROPICAL) | 58 228 | 11.28 58 229 | 11.28
+
+10450 RU | 01 (LOT SANTO EMILIO) | 71 952 | 8.65 71 953 | 8.65
+
+71 954 | 8.65 71 955 | 8.65
+
+71 956 | 8.65 71 957 | 8.65 | Regulamento do Código Tributário do Município de Fortaleza - Página
+
+71 958 | 8.65 71 959 | 8.65
+
+71 960 | 8.65 71 961 | 8.65
+
+10533 RU | 01 (LOTEAMENTO URUCUTUBA) | 50 159 | 9.93
+
+10583 RU | 01 (LOTEAMENTO VILA VERDE) | 62 413 | 22.61 62 414 | 22.61
+
+11768 RU | 01 (MULTIRAO BOM JARDIM) | 33 260 | 8.65
+
+9808 RU | 01 (PLAN ARACAPE | 71 1 | 3.24 71 845 | 16.58
+
+11827 RU | 01 (RESIDENCIAL MARAPONGA) | 43 135 | 37.86
+
+30046 RU | 01 (SITIO JACAREY) | 61 228 | 90.64 61 229 | 90.64
+
+11140 RU | 01 (VILA JOAQUIM BRASIL) | 68 171 | 35.41
+
+11336 RU | 01 A LOTEAMENTO PORTO SEGURO 69 296 | 3.93
+
+9325 RU | 01 ALPHA PARK | 64 239 | 5.15
+
+50171 R | 01 C (CID JD GLEBA C) | 66 172 | 28.19 66 173 | 28.19
+
+66 174 | 37.62 66 175 | 37.62
+
+66 176 | 28.19 66 177 | 28.19
+
+66 198 | 28.19 66 199 | 28.19
+
+11730 RU | 01 CJ RENASCER II | 72 494 | 16.58
+
+10241 AV | 01 CJ RES RENASCER II | 72 493 | 16.58 72 494 | 16.58
+
+7009 RU | 01 CONJ IPEC | 60 135 | 32.08 60 136 | 32.08
+
+60 137 | 32.08 60 138 | 32.08
+
+60 139 | 32.08 60 140 | 16.02
+
+11404 RU | 01 GJ NOVO HORIZONTE | 72 26 | 16.58
+
+11713 RU | 01 H CIDADE JARDIM FORTALEZA 66 136 | 37.62 66 137 | 37.62
+
+66 138 | 37.62 66 139 | 37.62
+
+10098 RU | 01 LOT ALTO DA BOA VISTA | 65 337 | 13.25 65 338 | 13.25
+
+65 339 | 13.25 65 340 | 13.25
+
+11535 RU | 01 LOT BAIRRO NOVO | 69 277 | 3.93
+
+9754 RU | 01 LOT DEDE BRASIL | 45 217 | 32.08
+
+11167 RU | 01 LOT DOM VINCENTE/G PALESTIA 71 53 | 16.58 71 972 | 16.58
+
+71 973 | 16.58 71 974 | 16.58
+
+71 975 | 16.58 71 976 | 16.58
+
+71 977 | 16.58 71 978 | 16.58
+
+71 979 | 16.58 71 980 | 16.58
+
+71 981 | 16.58 71 982 | 16.58
+
+71 983 | 16.58 71 984 | 16.58
+
+71 985 | 16.58 71 986 | 16.58
+
+71 987 | 16.58
+
+9802 RU | 01 LOT LAGUNA PARK | 64 217 | 5.15 64 422 | 12.99
+
+64 423 | 12.99
+
+10943 RU | 01 LOT PQ VERDE | 74 408 | 23.45 74 409 | 23.45
+
+74 410 | 23.45 74 411 | 23.45
+
+9886 RU | 01 LOT ROCHA I | 71 858 | 16.58 71 859 | 16.58
+
+9959 RU | 01 LOT SITIO PIRIRITIBA III 44 197 | 56.80 44 198 | 56.80
+
+9859 RU | 01 LOT VL ESPERANCA | 71 131 | 16.58
+
+9254 RU | 01 PARQUE SANTANA I | 71 784 | 16.58 71 785 | 16.58
+
+71 802 | 3.24 71 966 | 16.58 | 301
+
+71 988 | 16.58 71 990 | 3.24
+
+71 995 | 16.58 71 996 | 16.58
+
+71 1025 | 16.58 71 1325 | 16.58
+
+9679 RU | 01 PQ SAO MATEUS | 71 827 | 16.58
+
+10489 RU | 02 (CJ GUARARAPES) | 56 319 | 117.58
+
+8214 RU | 02 (CJ JARDIM MESSEJANA) | 65 299 | 13.25 65 302 | 13.25
+
+65 303 | 13.25
+
+9158 RU | 02 (CJ RES VILA VERDE) | 71 748 | 16.58 71 749 | 16.58
+
+9632 RU | 02 (ESPLANADA CASTELAO III) 62 324 | 22.61
+
+11117 RU | 02 (GRENVILLE) | 64 504 | 20.79 64 505 | 20.79
+
+11309 RU | 02 (LOT BAIRRO NOVO) | 69 292 | 9.26 69 293 | 9.26
+
+69 294 | 9.26
+
+10380 RU | 02 (LOT BOA VENTURA) | 71 130 | 16.58 71 131 | 16.58
+
+9556 RU | 02 (LOT CIDADE SUL) | 60 50 | 22.43 60 203 | 32.08
+
+60 204 | 32.08 60 205 | 32.08
+
+60 220 | 32.08 60 224 | 32.08
+
+60 225 | 32.08 60 233 | 32.08
+
+60 309 | 48.16 60 310 | 48.16
+
+60 311 | 48.16 60 312 | 48.16
+
+60 313 | 48.16 60 314 | 32.08
+
+60 316 | 48.16
+
+9953 RU | 02 (LOT EXPEDIC I) | 68 499 | 35.41 68 502 | 35.41
+
+68 505 | 35.41 68 507 | 35.41
+
+68 510 | 35.41 68 512 | 35.41
+
+68 514 | 35.41 68 515 | 35.41
+
+68 519 | 35.41 68 526 | 35.41
+
+9976 RU | 02 (LOT RECREIO TROPICAL) | 58 226 | 11.28 58 227 | 11.28
+
+10582 RU | 02 (LOT VILA RICA) | 62 414 | 22.61 62 415 | 22.61
+
+62 416 | 22.61 62 417 | 22.61
+
+62 418 | 22.61
+
+10934 RU | 02 (LOTEAMENTO PARQUE VERDE) 74 2 | 23.45 74 404 | 23.45
+
+74 405 | 23.45 74 408 | 23.45
+
+74 409 | 23.45 74 410 | 23.45
+
+10451 RU | 02 (LOTEAMENTO STO EMILIO) | 71 952 | 8.65 71 953 | 8.65 | Regulamento do Código Tributário do Município de Fortaleza - Página
+
+71 956 | 8.65 71 957 | 8.65
+
+10534 RU | 02 (LOTEAMENTO URUCUTUBA) | 50 159 | 9.93
+
+10232 RU | 02 (MUTIRAO RENASCER) | 72 494 | 16.58 72 495 | 12.74
+
+9810 RU | 02 (PLAN ARACAPE | 71 1 | 3.24 71 846 | 16.58
+
+71 847 | 16.58
+
+10408 RU | 02 (RES APOLO I) | 68 295 | 24.80
+
+11828 RU | 02 (RESIDENCIAL MARAPONGA) | 43 134 | 37.86 43 135 | 37.86
+
+9326 RU | 02 ALPHA PARK | 64 239 | 5.15
+
+50172 R | 02 C (CID JD GLEBA C) | 66 176 | 28.19 66 177 | 28.19
+
+66 178 | 28.19 66 181 | 37.62
+
+66 183 | 37.62
+
+10324 AV | 02 DE MAIO (CJ JARDIM UNIAO) 68 468 | 17.67
+
+11405 RU | 02 GJ NOVO HORIZONTE | 72 29 | 16.58
+
+11714 RU | 02 H (CIDADE JARDIM FORTALEZA) 66 137 | 37.62 66 138 | 37.62
+
+10099 RU | 02 LOT ALTO DA BOA VISTA | 65 338 | 13.25 65 339 | 13.25
+
+65 340 | 13.25 65 341 | 13.25
+
+9755 RU | 02 LOT DEDE BRASIL | 45 199 | 16.02 45 203 | 16.02
+
+------------------------------------------------------------------------------------ NOTAS:
+
+1. Em virtude da extensão desta tabela, a mesma não foi transcrita na íntegra. A original encontra-se no suplemento do Diário Oficial do Município n° 12.572, de 30 de abril de 2003;
+
+2. Os valores constantes nesta tabela são os previstos na Lei n° 8.703, de 30 de abril de 2003, atualizados pelo IPCA-E acumulado no período compreendido entre 1° de janeiro de 2003 e 31 de dezembro de 2014;
+
+3. Conforme o valor venal do imóvel em que os valores forem empregados, no momento do lançamento do IPTU, eles serão majorados pelos respectivos percentuais de reajustes definidos pela Lei Complementar n° 73, de 28 de dezembro de 2009 e pela Lei Complementar n° 155, de 13 de dezembro de 2013.
