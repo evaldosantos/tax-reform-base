@@ -6,13 +6,28 @@ Downloads the laws of Brazil's consumption tax reform from official sources, con
 
 Law names and law texts stay in Portuguese, as published.
 
-## Usage
+## Quick start with Claude Code
 
-Requires Node 22.13 or later.
+Requires Git, Node 22.13 or later and Claude Code. The law texts come with the repository, so there is nothing to download first.
 
 ```bash
+git clone https://github.com/evaldosantos/tax-reform-base.git
+cd tax-reform-base
 npm install
-npm test
+claude mcp add --scope user tax-reform -- node --no-warnings "$PWD/mcp/local.js"
+```
+
+Open `claude` in any folder, accept the folder if asked, and type `/mcp`: `tax-reform` should be connected. Then ask: *Qual o limite de receita do MEI e o que mudou?*
+
+For the latest texts, run `git pull` and start a new session.
+
+To use it in the Claude app, on the web or on the phone, follow [SETUP.md](SETUP.md).
+
+## Update the texts
+
+GitHub does this on its own. To do it by hand:
+
+```bash
 npm run update -- --only lc-214-2025          # start with one law
 npm run update -- --only cgibs-regulations    # then a PDF source
 npm run update                                # the whole reform
@@ -88,15 +103,7 @@ Lets Claude search the base. It runs on your computer and builds its index from 
 | `get_article` | Opens the full text of up to 8 articles, annexes or updates |
 | `coverage` | Lists the sources, where they apply and what is missing |
 
-Add it to Claude Code, from the project folder:
-
-```bash
-claude mcp add tax-reform -- node --no-warnings "$PWD/mcp/local.js"
-```
-
-After a `git pull`, start a new session to load the new texts.
-
-The same server also runs on Cloudflare Workers, with token access. See [SETUP.md](SETUP.md).
+To add it to Claude Code, see [Quick start](#quick-start-with-claude-code). The same server also runs on Cloudflare Workers, with token access. See [SETUP.md](SETUP.md).
 
 When an act changes a law and the official text does not include it yet, the server shows the amendment next to the affected article.
 

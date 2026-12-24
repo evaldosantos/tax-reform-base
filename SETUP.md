@@ -172,6 +172,7 @@ In a new chat, ask: *Qual o limite de receita do MEI e o que mudou?* The answer 
 | `Authentication error [code: 10000]` in Publish MCP | The value of `CLOUDFLARE_API_TOKEN` is wrong or lacks **D1: Edit**. Redo step 8. It is not the `MCP_TOKEN` |
 | `Unauthorized` | The token sent is not the one saved. Redo step 7. In Claude, check the word `Bearer` |
 | `INLABS rejected the login` | Fix the INLABS secrets |
+| `searches found the right text` with less than 20 of 20 | An update made a search lose an article. Nothing was published and the previous version stays online. Run `npm run eval` to see which one |
 | Push rejected | The robot commits to `main`. Run `git pull --rebase && git push` |
 | `MANUAL` | Scanned PDF or a source with no automatic download. See `--file` in the README |
 | `the text shrank too much` | The page may be broken. Check the source. If the change is real, run that source with `--force` |
