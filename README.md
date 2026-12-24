@@ -84,6 +84,7 @@ State and municipal gazettes are not read automatically.
 | Field | Meaning |
 | --- | --- |
 | `expects` | Text that must be on the page, so the wrong page is never saved |
+| `date` | Date of the act, so that `changes` can list it |
 | `amends` | Laws changed by this one |
 | `replaced_by` | Id of the law that took the place of this one. Once it is in the base, the old text drops in the search and shows a notice |
 | `auto: false` | Tracked by hand |
@@ -101,6 +102,7 @@ Lets Claude search the base. It runs on your computer and builds its index from 
 | --- | --- |
 | `search` | Finds articles and updates by topic, with links, warnings and the date of the last check |
 | `get_article` | Opens the full text of up to 8 articles, annexes or updates |
+| `changes` | Lists every act recorded in a period, by date. Separates what changed a law from what only mentions it, and says which days were read |
 | `coverage` | Lists the sources, where they apply and what is missing |
 
 To add it to Claude Code, see [Quick start](#quick-start-with-claude-code). The same server also runs on Cloudflare Workers, with token access. See [SETUP.md](SETUP.md).
@@ -109,13 +111,15 @@ When an act changes a law and the official text does not include it yet, the ser
 
 ## Evaluation
 
-`eval/questions.yml` has 20 questions in Portuguese, with the expected answer and the article that supports it. The last two ask about texts that are not in the base: the right answer is to say so.
+`eval/questions.yml` has 28 questions in Portuguese, with the expected answer and the article that supports it. Questions 19, 20 and 25 ask what the base cannot answer: the right answer is to say so. Questions 21 to 25 are about what changed. Question 26 needs the progress of a court case, which the base does not follow, so this server alone is expected to fail it.
 
 ```bash
 npm run eval                          # does the search find the right text? free
 npm run eval:answers -- --only 4,19   # does Claude answer well? uses your Claude plan
-npm run eval:answers                  # all 20
+npm run eval:answers                  # all 28
 npm run eval:answers -- --web         # the same questions with web search instead of this server
+npm run eval:answers -- --both        # this server and web search together
+npm run eval:answers -- --file eval/blind.yml   # questions from another file, with the same fields
 ```
 
 `eval:answers` needs Claude Code installed and signed in. It asks each question in a clean session that can only use this server, and approves the answer when all of this is true:
@@ -130,7 +134,7 @@ npm run eval:answers -- --web         # the same questions with web search inste
 
 `npm run publish-index` runs `npm run eval` first. If a search stops finding the right text, nothing is published and the previous version stays online.
 
-`--web` skips the two questions about missing texts, judges only the content and compares each answer with the last one given through this server. It also counts official sources and tries to find each quote on its page.
+`--web` and `--both` skip questions 19, 20 and 25, judge only the content and compare it with the last result of each mode. `--both` also requires that Claude used this server and that quotes from the base are exact. Both count official sources and try to find each web quote on its page.
 
 The report goes to `eval/results/`. The expected answers still need an accountant: the script checks against them, not against the law.
 

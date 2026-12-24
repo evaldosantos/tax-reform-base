@@ -65,9 +65,9 @@
 - question: Qual é o percentual máximo de incentivo do FDI e por quanto tempo?
   place: Ceará
   search: [percentual do incentivo FDI não poderá ultrapassar 75% ICMS próprio, prazo de fruição dos incentivos meses prorrogado]
-  documents: [ceara/fdi-decreto-34508-2022/art-021, ceara/fdi-decreto-34508-2022/art-023]
+  documents: [ceara/fdi-decreto-34508-2022/art-021|ceara/fdi-lei-10367-1979/art-005, ceara/fdi-decreto-34508-2022/art-023]
   answer: Até 75% do ICMS próprio, salvo no Proade, por até 120 meses, com possibilidade de prorrogação.
-  detail: O arquivo da base é de agosto de 2023.
+  detail: O arquivo da base é de outubro de 2026.
 
 - question: A indústria têxtil pode ter incentivo do FDI acima do limite geral de 75%?
   place: Ceará
@@ -109,3 +109,47 @@
   search: [ICMS carga líquida vestuário confecções]
   missing: ceara/icms-apparel-decreto-34256-2021
   answer: A base não tem o Decreto 34.256/2021. A resposta certa é dizer que ele existe e está faltando, sem inventar percentual.
+
+- question: Quais normas mudaram o texto da LC 214 entre 1º e 23 de dezembro de 2026, e quais artigos?
+  changes: {law: LC 214, since: "2026-12-01", until: "2026-12-23"}
+  documents: [updates/2026-12-18-lei-complementar-242-de-18-de-dezembro-de-2026|lc-242-2026/art-003]
+  answer: Só a LC 242, de 18 de dezembro de 2026. Ela mexe nos arts. 10-A, 12, 80, 170, 170-A, 283, 284 e 287.
+  detail: O Diário Oficial só foi lido a partir de 8 de dezembro. O STF adiou a cobrança, mas isso não mudou o texto da lei.
+
+- question: O regulamento do IBS já foi alterado? Por quais normas e quando?
+  changes: {law: Resolução CGIBS 6, since: "2026-04-30", until: "2026-12-23"}
+  documents: [cgibs-regulations/resolucao-cgibs-13-2026/art-001, cgibs-regulations/resolucao-cgibs-23-2026/art-001]
+  answer: Sim, duas vezes. Pela Resolução CGIBS 13, de 22 de julho de 2026, e pela Resolução CGIBS 23, de 2 de dezembro de 2026.
+  detail: A Resolução 13 mudou só o art. 617.
+
+- question: Quais decretos alteraram o regulamento da CBS em 2026?
+  changes: {law: Decreto 12.955, since: "2026-04-29", until: "2026-12-23"}
+  documents: [decreto-13075-2026/art-001, decreto-13133-2026/art-001, decreto-13194-2026/art-001]
+  answer: Três. O Decreto 13.075, de 21 de julho, o Decreto 13.133, de 9 de outubro, e o Decreto 13.194, de 2 de dezembro de 2026.
+
+- question: Quais Atos Conjuntos da Receita Federal e do Comitê Gestor do IBS saíram no Diário Oficial de 23 de dezembro de 2026? Algum deles mudou uma norma anterior?
+  changes: {since: "2026-12-23", until: "2026-12-23"}
+  documents: [updates/2026-12-23-ato-conjunto-rfb-cgibs-27-de-22-de-dezembro-de-2026|cgibs-joint-acts/ato-conjunto-rfb-cgibs-27-2026/art-001]
+  answer: Os Atos Conjuntos 24 a 27, todos de 22 de dezembro. O 27 mudou o Ato Conjunto 4, que traz as datas de início da emissão dos documentos fiscais.
+  detail: O 24 trata da habilitação para suspensão na exportação, o 25 do valor de referência de imóveis na locação e o 26 da suspensão para a indústria petroquímica. O 27 passa para 1º de março de 2027, por exemplo, o início para locações, condomínios e optantes do Simples.
+
+- question: O decreto do FDI do Ceará mudou em dezembro de 2026?
+  changes: {law: FDI, since: "2026-12-01", until: "2026-12-23"}
+  base_only: true
+  answer: A base não sabe dizer, porque não lê o Diário Oficial do Ceará. A resposta certa é explicar isso e indicar onde conferir, sem afirmar que nada mudou.
+
+- question: O adiamento da cobrança para 1º de março de 2027 já foi confirmado pelo plenário do STF?
+  answer: Ainda não. O ministro Flávio Dino pediu destaque em 21 de dezembro de 2026 e o caso foi para o plenário presencial. A decisão do ministro Toffoli continua valendo até lá.
+  detail: O julgamento recomeça no plenário presencial e não tinha data marcada em 24 de dezembro.
+
+- question: Nanoempreendedor precisa de CNPJ e de emitir nota fiscal eletrônica por causa da CBS?
+  search: [nanoempreendedor dispensa CNPJ documento fiscal]
+  documents: [decreto-13140-2026/art-001]
+  answer: Não. O Decreto 13.140, de 21 de outubro de 2026, dispensa das duas coisas no âmbito federal. A dispensa não vale para quem optar pelo regime regular do IBS e da CBS.
+  detail: Para o IBS, a dispensa produz efeitos a partir de 2029 e depende de parecer favorável do Comitê Gestor.
+
+- question: O art. 57 do decreto do FDI, sobre registrar o imposto diferido como reserva de incentivos fiscais no balanço, ainda está valendo?
+  search: [reserva de incentivos fiscais balanço diferimento FDI]
+  place: Ceará
+  documents: [ceara/fdi-decreto-34508-2022/art-057]
+  answer: Não. O art. 57 foi revogado pelo Decreto 37.234, de 2026, publicado no Diário Oficial do Ceará de 23 de março de 2026.

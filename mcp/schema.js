@@ -1,4 +1,4 @@
-export const TABLES = ["docs", "parts", "docs_fts", "links", "amendments", "sources", "info"];
+export const TABLES = ["docs", "parts", "docs_fts", "links", "amendments", "sources", "known_laws", "events", "event_laws", "info"];
 
 export const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS docs (
@@ -14,5 +14,12 @@ export const SCHEMA = [
     id TEXT PRIMARY KEY, name TEXT NOT NULL, applies_to TEXT, url TEXT NOT NULL, state TEXT NOT NULL,
     checked_at TEXT, pending TEXT NOT NULL, warning TEXT, documents INTEGER NOT NULL
   ) WITHOUT ROWID`,
+  "CREATE TABLE IF NOT EXISTS known_laws (id TEXT PRIMARY KEY, name TEXT NOT NULL, applies_to TEXT, url TEXT NOT NULL, watched INTEGER NOT NULL) WITHOUT ROWID",
+  `CREATE TABLE IF NOT EXISTS events (
+    id TEXT PRIMARY KEY, date TEXT NOT NULL, title TEXT NOT NULL, url TEXT NOT NULL, doc TEXT NOT NULL, kind TEXT NOT NULL,
+    origin TEXT NOT NULL, reviewed INTEGER NOT NULL, summary TEXT NOT NULL
+  ) WITHOUT ROWID`,
+  "CREATE INDEX IF NOT EXISTS events_date ON events (date)",
+  "CREATE TABLE IF NOT EXISTS event_laws (event TEXT NOT NULL, law TEXT NOT NULL, relation TEXT NOT NULL, articles TEXT NOT NULL, PRIMARY KEY (event, law)) WITHOUT ROWID",
   "CREATE TABLE IF NOT EXISTS info (key TEXT PRIMARY KEY, value TEXT) WITHOUT ROWID",
 ];

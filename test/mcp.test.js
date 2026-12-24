@@ -19,7 +19,7 @@ const law = (path, fields, title, text) => put(`base/${path}.md`, `---\nlaw: "${
 
 put("laws.yml", `laws:
   - {id: lc-1-2025, name: "Lei Complementar nº 1/2025", url: "https://example.gov.br/1"}
-  - {id: lc-2-2026, name: "Lei Complementar nº 2/2026", url: "https://example.gov.br/2", amends: [lc-1-2025]}
+  - {id: lc-2-2026, name: "Lei Complementar nº 2/2026", url: "https://example.gov.br/2", amends: [lc-1-2025], date: "2026-12-18"}
   - {id: mp-3-2026, name: "Medida Provisória nº 3/2026", url: "https://example.gov.br/3", replaced_by: lei-4-2026}
   - {id: lei-4-2026, name: "Lei nº 4/2026", url: "https://example.gov.br/4"}
   - {id: mp-5-2026, name: "Medida Provisória nº 5/2026", url: "https://example.gov.br/5", replaced_by: lei-6-2026}
@@ -34,7 +34,7 @@ put("local.yml", `laws:
 put("checks.json", JSON.stringify({
   "lc-1-2025": { checked_at: "2026-12-23T10:00:00Z", pending: ["Lei Complementar nº 2/2026"] },
   "rmf/a": { checked_at: "2026-12-21T10:00:00Z" },
-  dou: { read_until: "2026-12-22" },
+  dou: { read_until: "2026-12-22", days: { "2026-12-19": {}, "2026-12-20": {}, "2026-12-22": {} } },
 }));
 law("lc-1-2025/art-007", 'article: "7"\n', "Lei Complementar nº 1/2025, art. 7", "Art. 7º O crédito sobre operações será apropriado em 30 dias.");
 law("lc-1-2025/annex-01", 'annex: "Anexo I"\n', "Lei Complementar nº 1/2025, Anexo I", "Tabela. ".repeat(6000));
@@ -122,4 +122,22 @@ test("a place gets more local rules without losing the federal ones", async () =
   const { text } = await call("search", { query: "incentivo de turismo", place: "Eusébio" });
   assert.equal(text.match(/id: rmf\/a\/art-01/g).length, 4);
   assert.match(text, /lc-1-2025\/art-020/);
+});
+
+test("changes separates what changed the law from what affects it and states the days not read", async () => {
+  const { text } = await call("changes", { law: "LC 1", since: "2026-12-10" });
+  assert.match(text, /## Changed the text \(1\)[\s\S]*Lei Complementar nº 2\/2026[\s\S]*Changes: Lei Complementar nº 1\/2025 \(arts\. 7\)/);
+  assert.match(text, /## Affects how it applies \(1\)[\s\S]*Prazo adiado/);
+  assert.match(text, /BEFORE 2026-12-19 THE GAZETTE WAS NOT READ/);
+  assert.match(text, /NOT READ YET: after 2026-12-22/);
+  assert.match(text, /DAYS MISSED: 2026-12-21/);
+  assert.match(text, /EXTRA EDITIONS: 2026-12-22/);
+  assert.doesNotMatch((await call("changes", { law: "LC 1", since: "2026-12-10", until: "2026-12-20" })).text, /EXTRA EDITIONS/);
+});
+
+test("changes does not vouch for laws nobody watches, and rejects unknown laws and dates", async () => {
+  assert.match((await call("changes", { law: "Tax Code A", since: "2026-12-10" })).text, /Tax Code A IS NOT WATCHED/);
+  assert.ok((await call("changes", { law: "LC 999", since: "2026-12-10" })).isError);
+  assert.ok((await call("changes", { since: "2026-12-10", until: "2026-12-01" })).isError);
+  assert.ok((await call("changes", { since: "ontem" })).isError);
 });

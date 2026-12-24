@@ -15,6 +15,8 @@ amended_by: []
 
 # Decreto nº 34.605/2022 (ICMS regulation, Book IV), art. 36-A
 
+Nota: o art. 36-A com nova redação determinada pelo inciso III do art. 1.º do Decreto nº 36.818, de 2025 (DOE 02/09/2025), produzindo efeitos a partir da data de sua publicação.
+
 Art. 36-A. O Sistema de Controle de Ação Fiscal de Mercadorias em Trânsito (CAF-T) e o Sistema de Diligência serão utilizados, na forma da legislação, para o acompanhamento e controle da execução e do desenvolvimento de ações fiscais relativas ao trânsito de mercadorias, bens, valores ou pessoas referidas na Seção X deste Capítulo.
 
 Redação original:

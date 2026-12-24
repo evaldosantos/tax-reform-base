@@ -14,4 +14,6 @@ amended_by: []
 
 # Decreto nº 33.327/2019 (ICMS regulation, Book I), art. 49-B
 
+NOTA: o art. 49-B acrescentado pelo inciso IV do art. 1.º do Decreto nº 35.975, de 2024 (DOE 02/05/2024), produzindo efeitos a partir de 1º de fevereiro de 2024.
+
 Art. 49-B. Ato normativo do Secretário da Fazenda disporá sobre os procedimentos a serem observados nas operações de importação relativos ao cálculo, ao recolhimento, à emissão do documento fiscal e à escrituração do adicional do ICMS destinado ao FECOP incidente nas operações de importação.

@@ -136,6 +136,22 @@ function regulationStart(blocks) {
   return i;
 }
 
+const NOTE = /^\(?nota\s*:/i;
+const NOTE_TARGET = /^\(?nota\s*:.*?\bart\.?\s*(\d+)(?:\s*[.º°o]+)?(?:-([A-Z])\b)?/i;
+const ARTICLE_REPEALED = /^\(?nota\s*:\s*o\s+art\.?\s*\d+\S*,?\s+(?:fica\s+|foi\s+)?revogado/i;
+const ORIGINAL_WORDING = /^reda[çc][ãa]o original:?$/i;
+
+function takeNotes(blocks, number) {
+  let start = blocks.length;
+  for (let i = blocks.length - 1; i >= 0 && blocks[i].type === "text"; i--) {
+    const { text } = blocks[i];
+    if (!NOTE.test(text) && !ORIGINAL_WORDING.test(text)) break;
+    const target = NOTE_TARGET.exec(text);
+    if (target && `${Number(target[1])}${target[2] ? `-${target[2]}` : ""}` === number) start = i;
+  }
+  return blocks.splice(start);
+}
+
 export function structure(blocks) {
   const doc = { header: [], articles: [], annexes: [], warnings: [] };
   const skip = regulationStart(blocks);
@@ -182,7 +198,11 @@ export function structure(blocks) {
         if (n > last + 1) doc.warnings.push(`articles: jump from ${last} to ${n}`);
         inQuotes = false;
         [last, suffix, unnamed] = [n, s, null];
-        active = { number: s ? `${n}-${s}` : String(n), hierarchy: { ...hierarchy }, blocks: [b] };
+        const number = s ? `${n}-${s}` : String(n);
+        const notes = takeNotes(active?.blocks ?? [], number);
+        const repealed = b.repealed || notes.some((x) => ARTICLE_REPEALED.test(x.text));
+        const [first, ...rest] = [...notes, b];
+        active = { number, hierarchy: { ...hierarchy }, blocks: [repealed ? { ...first, repealed } : first, ...rest] };
         doc.articles.push(active);
         continue;
       }

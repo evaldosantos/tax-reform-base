@@ -657,8 +657,8 @@
   },
   "ceara/icms-lei-18665-2023": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T12:18:55.469Z",
-    "changed_at": "2026-12-23T19:13:09.551Z",
+    "checked_at": "2026-12-24T13:55:55.939Z",
+    "changed_at": "2026-12-24T13:55:41.285Z",
     "awaiting_review": 0,
     "articles": 198,
     "annexes": 0,
@@ -671,13 +671,13 @@
   },
   "ceara/icms-regulation-book-1": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T12:19:04.678Z",
-    "changed_at": "2026-12-23T19:13:19.090Z",
+    "checked_at": "2026-12-24T13:55:59.293Z",
+    "changed_at": "2026-12-24T13:55:44.866Z",
     "awaiting_review": 0,
     "articles": 113,
     "annexes": 2,
     "tables": 0,
-    "repealed": 0,
+    "repealed": 4,
     "warnings": [
       "annexes: jump from 1 to 4",
       "4507 rows in columns: check the tables against the original PDF"
@@ -688,13 +688,13 @@
   },
   "ceara/icms-regulation-book-4": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T12:19:06.842Z",
-    "changed_at": "2026-12-23T19:13:21.373Z",
+    "checked_at": "2026-12-24T13:56:00.001Z",
+    "changed_at": "2026-12-24T13:55:45.563Z",
     "awaiting_review": 0,
     "articles": 195,
     "annexes": 0,
     "tables": 0,
-    "repealed": 0,
+    "repealed": 2,
     "warnings": [
       "1 rows in columns: check the tables against the original PDF"
     ],
@@ -704,7 +704,7 @@
   },
   "ceara/fdi-lei-10367-1979": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T12:19:10.824Z",
+    "checked_at": "2026-12-24T13:56:00.136Z",
     "changed_at": "2026-12-23T19:13:25.448Z",
     "awaiting_review": 0,
     "articles": 12,
@@ -718,13 +718,13 @@
   },
   "ceara/fdi-decreto-34508-2022": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T12:19:12.627Z",
-    "changed_at": "2026-12-23T19:13:27.026Z",
+    "checked_at": "2026-12-24T13:56:00.598Z",
+    "changed_at": "2026-12-24T13:55:46.164Z",
     "awaiting_review": 0,
     "articles": 67,
     "annexes": 0,
     "tables": 0,
-    "repealed": 0,
+    "repealed": 1,
     "warnings": [
       "36 rows in columns: check the tables against the original PDF"
     ],
@@ -1133,6 +1133,20 @@
     "articles": 40,
     "annexes": 6,
     "tables": 14,
+    "repealed": 0,
+    "warnings": [],
+    "pending": [],
+    "amended_by": [],
+    "not_in_map": []
+  },
+  "decreto-13140-2026": {
+    "status": "no pending amendment on the page",
+    "checked_at": "2026-12-24T13:52:33.331Z",
+    "changed_at": "2026-12-24T13:52:33.331Z",
+    "awaiting_review": 3,
+    "articles": 3,
+    "annexes": 0,
+    "tables": 0,
     "repealed": 0,
     "warnings": [],
     "pending": [],

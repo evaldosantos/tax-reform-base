@@ -1,0 +1,219 @@
+- question: "Afinal, a cobrança da CBS, do IBS e do Imposto Seletivo começa em 1º de janeiro de 2027 ou foi adiada?"
+  answer: >-
+    Foi adiada para 1º de março de 2027, em caráter definitivo e improrrogável. Até 28 de fevereiro de 2027, o destaque de CBS e IBS nas notas fiscais segue apenas como teste, sem incidência ou recolhimento.
+  detail: >-
+    O adiamento decorreu de acordo firmado entre União, CGIBS e confederações patronais (CNI, CNA, CNC, CNT e CNS), homologado pelo ministro Dias Toffoli no STF em 21 de dezembro de 2026, após o Plenário ter inicialmente confirmado janeiro em 18 de dezembro.
+  source: "https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria"
+  quote: >-
+    O início definitivo e improrrogável da incidência e cobrança da CBS, do IBS e do Imposto Seletivo, novos tributos criados na Reforma Tributária do Consumo, será em 1º de março de 2027.
+  topic: "novidades"
+  difficulty: "fácil"
+
+- question: "Qual foi a alíquota de referência da CBS fixada pelo Senado Federal para 2027 em dezembro de 2026?"
+  answer: >-
+    O Senado Federal fixou em 10,5% a alíquota de referência da CBS para 2027.
+  detail: >-
+    A resolução do Senado foi publicada em 11 de dezembro de 2026 e foi mencionada no julgamento do STF de 18 de dezembro de 2026 sobre o início da cobrança dos novos tributos.
+  source: "https://noticias.stf.jus.br/postsnoticias/stf-confirma-inicio-da-cobranca-de-cbs-e-ibs-em-janeiro-de-2027/"
+  quote: >-
+    Toffoli destacou que o Senado Federal já estabeleceu em 10,5% a alíquota de referência da CBS para 2027.
+  topic: "novidades"
+  difficulty: "fácil"
+
+- question: "O que mudou em dezembro de 2026 para as empresas que precisam pagar o saldo definitivo de CBS e IBS entre janeiro e outubro de 2027?"
+  answer: >-
+    A Receita Federal e o Comitê Gestor do IBS criaram um regime transitório que amplia o prazo para quitar o saldo definitivo, exigindo o recolhimento de um valor estimado no último dia útil do mês seguinte ao da apuração.
+  detail: >-
+    Pelo Ato Conjunto RFB/CGIBS nº 15, de 14 de dezembro de 2026, de janeiro a maio (CBS) e abril e maio (IBS) o saldo definitivo vence no último dia útil do segundo mês seguinte; de junho a outubro, no dia 15 do segundo mês seguinte.
+  source: "https://www.cgibs.gov.br/receita-federal-e-comite-gestor-ampliam-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027"
+  quote: >-
+    Regime transitório do Ato Conjunto nº 15 dá mais tempo para quitar o saldo definitivo dos novos tributos.
+  topic: "novidades"
+  difficulty: "média"
+
+- question: "Com o adiamento da cobrança dos novos tributos para março de 2027, como ficou o Programa Nacional de Conformidade de 2026?"
+  answer: >-
+    O Programa de Conformidade de 2026 foi prorrogado para vigorar até 28 de fevereiro de 2027, mantendo a ausência de responsabilização por erros desde que o contribuinte cumpra os requisitos exigidos.
+  detail: >-
+    O programa é regulado pelo Ato Conjunto RFB/CGIBS nº 5, de 12 de agosto de 2026, e exige, entre outros pontos, aumento contínuo e progressivo na emissão de documentos fiscais com os campos de IBS e CBS.
+  source: "https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria"
+  quote: >-
+    O Programa de Conformidade de 2026, regulado pelo Ato Conjunto RFB/CGIBS nº 5, de 12/08/2026, será prorrogado para que tenha vigência até 28/02/2027, sem responsabilização por eventuais erros dos contribuintes
+  topic: "novidades"
+  difficulty: "média"
+
+- question: "As regras de preenchimento do Imposto Seletivo na NF-e e na NFC-e já tiveram nota técnica publicada em dezembro de 2026?"
+  answer: >-
+    Sim. Em dezembro de 2026 foi publicada a Nota Técnica 2026.013-RTC, versão 1.00, inserindo campos e regras de validação para a apuração do Imposto Seletivo nos modelos 55 e 65.
+  detail: >-
+    A nota técnica detalha o Grupo UB (informações de IBS, CBS e Imposto Seletivo) e o Grupo W03 (total da NF-e), além de regras específicas para produtos fumígenos e pequenos produtores de bebidas alcoólicas.
+  source: "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=BEIigWk+JUg="
+  quote: >-
+    Nota Técnica 2026.013-RTC – Imposto Seletivo na NF-e e na NFC-e – Versão 1.00. Dezembro de 2026.
+  topic: "novidades"
+  difficulty: "média"
+
+- question: "Durante janeiro e fevereiro de 2027, minha empresa ainda precisa emitir notas fiscais com destaque de CBS e IBS?"
+  answer: >-
+    Sim. O cronograma de obrigatoriedade de emissão de documentos fiscais com destaque de CBS e IBS foi mantido, inclusive para os documentos que passam a ser obrigatórios em 01/01/2027 e 15/02/2027, mas o destaque segue apenas como teste até 28/02/2027.
+  detail: >-
+    O cronograma foi fixado pelo Ato Conjunto RFB/CGIBS nº 4, de 30/07/2026, com alterações dos Atos Conjuntos nº 7, de 11/11/2026, e nº 27, de 22/12/2026.
+  source: "https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria"
+  quote: >-
+    O destaque da CBS e do IBS nesses documentos continuará como teste até 28/02/2027, sem incidência ou recolhimento dos tributos até essa data.
+  topic: "prática"
+  difficulty: "média"
+
+- question: "Os créditos de PIS e Cofins que minha empresa apurar em janeiro e fevereiro de 2027 serão perdidos com a entrada da CBS em março?"
+  answer: >-
+    Não. Os créditos de PIS e Cofins apurados nos meses de janeiro e fevereiro de 2027 poderão ser apropriados para o cálculo da CBS devida a partir de março de 2027.
+  detail: >-
+    No comunicado conjunto de 23 de dezembro de 2026, a Receita Federal informou que ajustará a instrução normativa correspondente para regulamentar esse aproveitamento.
+  source: "https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria"
+  quote: >-
+    o creditamento de PIS/Cofins apurado nos meses de janeiro e fevereiro de 2027 poderá ser apropriado para fins de cálculo da CBS devida a partir de março de 2027.
+  topic: "prática"
+  difficulty: "fácil"
+
+- question: "No regime transitório de 2027, uma empresa que pagar todo o saldo a recolher de CBS ou IBS até o último dia útil do mês seguinte ainda precisa calcular o valor estimado?"
+  answer: >-
+    Não. Quem quitar integralmente o saldo a recolher até o último dia útil do mês seguinte ao da apuração fica dispensado de calcular e recolher o valor estimado daquele tributo e daquele mês.
+  detail: >-
+    Para os débitos de serviços de arranjos de pagamento previstos no art. 312-A do Decreto nº 12.955/2026 e da Resolução CGIBS nº 6/2026, a dispensa vale para o pagamento integral nas datas de vencimento específicas.
+  source: "https://www.cgibs.gov.br/receita-federal-e-comite-gestor-ampliam-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027"
+  quote: >-
+    A empresa que quitar integralmente o saldo a recolher até o último dia útil do mês seguinte ao da apuração não precisa calcular nem recolher o valor estimado daquele tributo e daquele mês.
+  topic: "prática"
+  difficulty: "difícil"
+
+- question: "Uma empresa do Simples Nacional que perder o prazo de setembro/outubro de 2026 para optar pelo regime regular de IBS e CBS fica presa no DAS o ano inteiro de 2027?"
+  answer: >-
+    Não. No primeiro semestre de 2027 ela recolherá IBS e CBS na guia única do Simples Nacional, mas em março de 2027 haverá nova oportunidade para optar pelo regime regular com efeitos no segundo semestre.
+  detail: >-
+    Por padrão, a opção pelo regime regular de IBS e CBS fica disponível duas vezes por ano, nos meses de setembro e março.
+  source: "https://www8.receita.fazenda.gov.br/simplesnacional/noticias/NoticiaCompleta.aspx?id=c739e03c-8482-473f-8e82-f38ec3b13637"
+  quote: >-
+    No primeiro semestre do ano de 2027 você deverá recolher ambos os tributos na guia única do Simples Nacional. Porém, não se preocupe, pois no mês de março/2027 haverá uma nova oportunidade para realizar essa opção
+  topic: "prática"
+  difficulty: "média"
+
+- question: "Uma empresa que ainda não é do Simples Nacional continua podendo fazer a opção em janeiro para valer no mesmo ano, como acontecia antes?"
+  answer: >-
+    Não. Com as novas regras do CGSN, o prazo de opção pelo Simples Nacional deixou de ser em janeiro e foi antecipado para setembro do ano anterior, valendo oficialmente a partir de 1º de janeiro seguinte.
+  detail: >-
+    A mudança foi regulamentada pela Resolução CGSN nº 186/2026. Excepcionalmente, para 2027, o prazo de opção pelo Simples foi prorrogado até 15 de outubro de 2026.
+  source: "https://www8.receita.fazenda.gov.br/simplesnacional/noticias/NoticiaCompleta.aspx?id=c739e03c-8482-473f-8e82-f38ec3b13637"
+  quote: >-
+    Fim da opção em janeiro: Com a Reforma Tributária sobre o Consumo, a opção pelo Simples Nacional não será mais realizada em janeiro.
+  topic: "simples"
+  difficulty: "média"
+
+- question: "Como fica a opção pelo regime regular de IBS e CBS (por fora do DAS) para uma empresa já optante pelo Simples Nacional?"
+  answer: >-
+    Por padrão, o IBS e a CBS são apurados por dentro do DAS. Caso queira recolher pelo regime regular, a empresa deve fazer a opção no Portal do Simples Nacional ou no Portal da Tributação sobre o Consumo nos meses de setembro ou março.
+  detail: >-
+    Excepcionalmente, para o primeiro semestre de 2027, o prazo de opção pelo regime regular de IBS e CBS ocorreu de 01/09/2026 a 30/10/2026.
+  source: "https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Manual%20op%C3%A7%C3%A3o%20regime%20regular%20IBS%20e%20CBS%20no%20Simples%20Nacional.pdf"
+  quote: >-
+    A opção pelo regime de apuração do IBS e da CBS estará disponível nos meses de setembro e março de cada ano. Atenção! O prazo de opção para o primeiro semestre de 2027, excepcionalmente, inicia em 01/09/2026 e termina em 30/10/2026.
+  topic: "simples"
+  difficulty: "média"
+
+- question: "Em relação ao MEI, quem quiser se enquadrar no SIMEI para o ano de 2027 ainda precisa seguir o prazo de janeiro?"
+  answer: >-
+    Sim. A antecipação do prazo para setembro não se aplica ao MEI; a opção pelo enquadramento no SIMEI continua sendo realizada em janeiro de cada ano, até o último dia útil.
+  detail: >-
+    Essa exceção consta expressamente na orientação oficial do Portal do Simples Nacional sobre a Resolução CGSN nº 186/2026.
+  source: "https://www8.receita.fazenda.gov.br/simplesnacional/noticias/NoticiaCompleta.aspx?id=c739e03c-8482-473f-8e82-f38ec3b13637"
+  quote: >-
+    Para quem deseja o enquadramento pelo SIMEI (recolhimento em valores fixos mensais), a opção continua sendo realizada em janeiro de cada ano, até o seu último dia útil, como sempre foi.
+  topic: "simples"
+  difficulty: "fácil"
+
+- question: "Durante janeiro e fevereiro de 2027, quais tributos continuam sendo cobrados integralmente no regime antigo?"
+  answer: >-
+    Continuam vigentes e cobrados no regime atual o PIS/Pasep, a Cofins, o IPI e o IOF-Seguros, além da manutenção da sistemática de tributação do ICMS e do ISS.
+  detail: >-
+    Na decisão do STF de 21 de dezembro de 2026, o relator ressaltou que o adiamento de dois meses tem caráter excepcional, único e improrrogável e não altera os demais marcos do cronograma constitucional.
+  source: "https://noticias.stf.jus.br/postsnoticias/reforma-tributaria-stf-convoca-sessao-extraordinaria-para-analisar-acordo-que-adia-cobranca-de-novos-tributos/"
+  quote: >-
+    Durante esse período, permanecerá em vigor o regime tributário de 2026, com a cobrança integral do PIS/Pasep, da Cofins, do IPI e do IOF-Seguros, além da manutenção da sistemática de tributação do ICMS e do ISS.
+  topic: "transição"
+  difficulty: "fácil"
+
+- question: "Nas importações de bens feitas em janeiro ou fevereiro de 2027, já incide CBS ou ainda se recolhe PIS/Cofins-Importação?"
+  answer: >-
+    Ainda se recolhe PIS/Cofins-Importação. As declarações de importação permanecem sujeitas ao regime atual até 28 de fevereiro de 2027.
+  detail: >-
+    Além disso, as comerciais exportadoras que quiserem usufruir da suspensão de CBS e IBS deverão estar habilitadas até 28 de fevereiro de 2027.
+  source: "https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria"
+  quote: >-
+    as declarações de importação permanecem sujeitas ao recolhimento de PIS/Cofins importação até 28/02/2027.
+  topic: "transição"
+  difficulty: "média"
+
+- question: "Quando as famílias inscritas no CadÚnico passam a ter direito ao cashback da reforma tributária sobre suas compras e serviços?"
+  answer: >-
+    A partir de março de 2027, em razão do adiamento do início da incidência da CBS e do IBS para 1º de março de 2027.
+  detail: >-
+    O direito vale para compras e serviços realizados a partir de março de 2027 pelas famílias inscritas no CadÚnico que preencham os requisitos legais.
+  source: "https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria"
+  quote: >-
+    as famílias inscritas no CADÚnico que preenchem os requisitos para receber a devolução de tributos (cashback) terão esse direito em relação às compras e serviços realizados a partir de março de 2027.
+  topic: "transição"
+  difficulty: "fácil"
+
+- question: "O comércio do Ceará ganhou algum alívio para pagar o ICMS das vendas de dezembro de 2026?"
+  answer: >-
+    Sim. Em 24 de dezembro de 2026, o Governo do Ceará assinou decreto permitindo o parcelamento do ICMS sobre as vendas de dezembro em três parcelas iguais, com vencimentos em 29 de janeiro, 26 de fevereiro e 31 de março de 2027.
+  detail: >-
+    A medida foi anunciada pelo governador Elmano de Freitas na manhã de 24 de dezembro de 2026 e vale para os comerciantes de todo o estado.
+  source: "https://www.ce.gov.br/2026/12/24/governo-do-ceara-permitira-parcelamento-do-icms-sobre-vendas-de-dezembro-em-tres-vezes/"
+  quote: >-
+    os comerciantes de todo o estado poderão dividir o pagamento do imposto em três parcelas, com vencimentos em 29 de janeiro, 26 de fevereiro e 31 de março de 2027.
+  topic: "ceará"
+  difficulty: "fácil"
+
+- question: "No Ceará, ainda é obrigatório constituir reserva de incentivos fiscais no balanço para o ICMS diferido vinculado à produção própria no âmbito do FDI?"
+  answer: >-
+    Não. Em 2026 foi revogado o art. 57 do Decreto nº 34.508/2022, que tratava dessa obrigatoriedade no âmbito do Fundo de Desenvolvimento Industrial do Ceará (FDI).
+  detail: >-
+    A alteração consta no boletim oficial Por Dentro da Legislação 06/2026 do Governo do Estado do Ceará.
+  source: "https://www.ce.gov.br/seplag/wp-content/uploads/sites/46/2020/08/06_-_Por_dentro_da_legislacao_06_2026.pdf"
+  quote: >-
+    Revoga o art. 57 do Decreto nº 34.508/2022, que tratava da obrigatoriedade de constituição de reserva de incentivos fiscais relacionada ao ICMS diferido no âmbito do Fundo de Desenvolvimento Industrial do Ceará (FDI).
+  topic: "ceará"
+  difficulty: "difícil"
+
+- question: "Na NFS-e de Fortaleza, os valores de PIS e Cofins retidos na fonte devem continuar sendo preenchidos nos campos vPIS e vCOFINS?"
+  answer: >-
+    Não. Após a atualização da Sefin Fortaleza conforme a Nota Técnica nº 007/2026 do CGNFS-e, os campos vPIS e vCOFINS devem ser usados apenas para valores não retidos; os retidos vão de forma agregada no campo CSRF.
+  detail: >-
+    A Sefin destaca que a separação é essencial porque PIS e Cofins não compõem a base de cálculo do IBS e da CBS, conforme o art. 12, § 2º, V, da LC nº 214/2025.
+  source: "https://www.sefin.fortaleza.ce.gov.br/Canal/16/Generico/3815/Ler"
+  quote: >-
+    os campos “vPIS” e “vCOFINS” devem ser utilizados exclusivamente para valores devidos na operação (não retidos), e não para valores retidos.
+  topic: "ceará"
+  difficulty: "média"
+
+- question: "Como o Simples Nacional teve a opção antecipada para setembro, é verdade que o MEI também perdeu o prazo de janeiro e agora só pode optar pelo SIMEI em setembro?"
+  answer: >-
+    Falso. A mudança para setembro vale apenas para o Simples Nacional em geral; para o MEI, a opção pelo SIMEI continua sendo feita em janeiro de cada ano, até o último dia útil.
+  detail: >-
+    Essa é uma confusão comum desde a publicação da Resolução CGSN nº 186/2026, por isso o próprio Portal do Simples Nacional traz um alerta destacado sobre a exceção do SIMEI.
+  source: "https://www8.receita.fazenda.gov.br/simplesnacional/noticias/NoticiaCompleta.aspx?id=c739e03c-8482-473f-8e82-f38ec3b13637"
+  quote: >-
+    É importante destacar que essa nova regra de setembro não se aplica ao MEI (Microempreendedor Individual).
+  topic: "pegadinha"
+  difficulty: "média"
+
+- question: "Vi uma notícia de 18 de dezembro de 2026 dizendo que o STF confirmou o início da cobrança da CBS e do IBS para 1º de janeiro de 2027. Então já vale a partir de janeiro mesmo?"
+  answer: >-
+    Não. Embora o Plenário do STF tenha mantido janeiro em 18 de dezembro, no dia 21 de dezembro o relator homologou um acordo posterior que adiou o início da cobrança da CBS, do IBS e do Imposto Seletivo para 1º de março de 2027.
+  detail: >-
+    A decisão de 21 de dezembro teve eficácia imediata, efeitos vinculantes e alcance geral, revogando na prática o efeito imediato da notícia anterior.
+  source: "https://noticias.stf.jus.br/postsnoticias/reforma-tributaria-stf-convoca-sessao-extraordinaria-para-analisar-acordo-que-adia-cobranca-de-novos-tributos/"
+  quote: >-
+    a apresentação do acordo pela Advocacia-Geral da União (AGU), em 19/12, constitui fato novo em relação ao julgamento concluído pelo Plenário no dia anterior, que manteve o indeferimento dos pedidos de liminar
+  topic: "pegadinha"
+  difficulty: "difícil"

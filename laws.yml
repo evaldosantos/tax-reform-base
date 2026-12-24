@@ -7,12 +7,14 @@ laws:
 
   - id: lc-214-2025
     name: Lei Complementar nº 214/2025
+    date: "2025-01-16"
     role: General law on IBS, CBS and the Selective Tax
     url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm
     expects: LEI COMPLEMENTAR Nº 214
 
   - id: lc-227-2026
     name: Lei Complementar nº 227/2026
+    date: "2026-01-13"
     role: IBS Steering Committee and administrative proceedings; amends LC 214
     url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp227.htm
     expects: LEI COMPLEMENTAR Nº 227
@@ -20,6 +22,7 @@ laws:
 
   - id: lc-235-2026
     name: Lei Complementar nº 235/2026
+    date: "2026-08-27"
     role: Amends two points of LC 214 (exporters, art. 82; fuels, art. 174)
     url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp235.htm
     expects: LEI COMPLEMENTAR Nº 235
@@ -27,6 +30,7 @@ laws:
 
   - id: lc-242-2026
     name: Lei Complementar nº 242/2026
+    date: "2026-12-18"
     role: Amends LC 214 (air transport, solid waste), effective 2027-01-01
     url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp242.htm
     expects: LEI COMPLEMENTAR Nº 242
@@ -34,6 +38,7 @@ laws:
 
   - id: lc-239-2026
     name: Lei Complementar nº 239/2026
+    date: "2026-11-24"
     role: Budget management law; also amends LC 235
     url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp239.htm
     expects: LEI COMPLEMENTAR Nº 239
@@ -41,12 +46,14 @@ laws:
 
   - id: decreto-12955-2026
     name: Decreto nº 12.955/2026
+    date: "2026-04-29"
     role: CBS regulation
     url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d12955.htm
     expects: DECRETO Nº 12.955
 
   - id: decreto-13075-2026
     name: Decreto nº 13.075/2026
+    date: "2026-07-21"
     role: Amends the CBS regulation
     url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13075.htm
     expects: DECRETO Nº 13.075
@@ -54,6 +61,7 @@ laws:
 
   - id: decreto-13194-2026
     name: Decreto nº 13.194/2026
+    date: "2026-12-02"
     role: Amends the CBS regulation
     url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13194.htm
     expects: DECRETO Nº 13.194
@@ -61,13 +69,22 @@ laws:
 
   - id: decreto-13133-2026
     name: Decreto nº 13.133/2026
+    date: "2026-10-09"
     role: Amends the CBS regulation (fuel and biofuel rates)
     url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13133.htm
     expects: DECRETO Nº 13.133
     amends: [decreto-12955-2026]
 
+  - id: decreto-13140-2026
+    name: Decreto nº 13.140/2026
+    date: "2026-10-21"
+    role: Exempts nano-entrepreneurs and MEI from CNPJ registration and electronic invoices in the cases it lists
+    url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13140.htm
+    expects: DECRETO Nº 13.140
+
   - id: mp-1399-2026
     name: Medida Provisória nº 1.399/2026
+    date: "2026-11-04"
     role: Selective Tax rates for 2027, converted into Lei nº 15.588/2026
     url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/mpv/mpv1399.htm
     expects: MEDIDA PROVISÓRIA Nº 1.399
@@ -75,6 +92,7 @@ laws:
 
   - id: lei-15588-2026
     name: Lei nº 15.588/2026
+    date: "2026-12-15"
     role: Selective Tax rates for 2027 (Chapter IV, arts. 17 to 34), from the conversion of MP 1.399; also creates the CIDE-Digital
     url: https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/l15588.htm
     expects: LEI Nº 15.588
@@ -88,6 +106,7 @@ laws:
 
   - id: lc-216-2025
     name: Lei Complementar nº 216/2025
+    date: "2025-07-28"
     role: Export credit program for small businesses; amends LC 123
     url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp216.htm
     expects: LEI COMPLEMENTAR Nº 216
@@ -95,6 +114,7 @@ laws:
 
   - id: lc-238-2026
     name: Lei Complementar nº 238/2026
+    date: "2026-10-21"
     role: Raises the MEI revenue cap and employee limit; amends LC 123
     url: https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp238.htm
     expects: LEI COMPLEMENTAR Nº 238

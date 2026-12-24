@@ -16,6 +16,8 @@ amended_by: []
 
 # Decreto nº 34.605/2022 (ICMS regulation, Book IV), art. 24-A
 
+Nota: o art. 24-A acrescentado pelo inciso VI do art. 1.º do Decreto nº 35.974, de 2024 (DOE 02/05/2024), produzindo efeitos a partir de 1º de fevereiro de 2024.
+
 Art. 24-A O gestor do SIMBA é servidor fazendário do grupo TAF, habilitado pela Secretaria da Fazenda para contactar com as instituições financeiras e entidades equiparadas, receber e controlar os envios e reenvios de cargas de dados e repassá-los para o agente fiscal solicitante.
 
 § 1.° São atribuições do gestor do SIMBA:

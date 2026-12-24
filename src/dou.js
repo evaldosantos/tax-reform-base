@@ -131,7 +131,7 @@ async function main() {
     console.error(`FAIL  DOU: ${error.message}`);
     exitCode = 1;
   }
-  record.days = Object.fromEntries(Object.entries(record.days).sort().slice(-60));
+  record.days = Object.fromEntries(Object.entries(record.days).sort().slice(-400));
   saveState(opts.root, { ...state, dou: record });
   return exitCode;
 }

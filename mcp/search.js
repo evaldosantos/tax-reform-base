@@ -1,3 +1,5 @@
+import { findLaws } from "./events.js";
+
 const STOPWORDS = new Set("a o as os um uma e ou de da do das dos em na no nas nos para por com sem que qual quais como quando onde ao aos se sobre ser sera e tem ha the of and".split(" "));
 
 async function rowidOf(id, part) {
@@ -18,6 +20,7 @@ export function toMatch(query, operator) {
   return words.slice(0, 12).map(stem).join(` ${operator} `);
 }
 
+const MAX_TARGETS = 6;
 const DOC = "d.id, d.kind, d.law, d.title, d.hierarchy, d.applies_to, d.url, d.date, d.repealed, d.meta, d.parts";
 const decode = (row) => ({ ...row, repealed: Boolean(row.repealed), meta: JSON.parse(row.meta) });
 const holes = (list) => list.map(() => "?").join(", ");
@@ -122,6 +125,30 @@ export function createStore(query) {
       return {
         amendments: amendments.map(decode),
         doc: { ...doc, text }, part: current, parts: doc.parts, linked, updates: await updatesAffecting([doc.law, clean]), sources: await sourcesFor([doc.law]), gazette: await gazette(),
+      };
+    },
+
+    async changes({ law, since, until }) {
+      const known = await query("SELECT * FROM known_laws ORDER BY id");
+      const targets = law ? findLaws(law, known) : [];
+      if (law && (!targets.length || targets.length > MAX_TARGETS)) return { targets, known };
+      const last = until ?? "9999-12-31";
+      const rows = await query("SELECT * FROM events WHERE date BETWEEN ? AND ? ORDER BY date DESC, id DESC", [since, last]);
+      const links = await query(
+        "SELECT l.*, k.name FROM events e JOIN event_laws l ON l.event = e.id JOIN known_laws k ON k.id = l.law WHERE e.date BETWEEN ? AND ?",
+        [since, last],
+      );
+      const byEvent = Map.groupBy(links.map((l) => ({ ...l, articles: JSON.parse(l.articles) })), (l) => l.event);
+      const wanted = new Set(targets.map((t) => t.id));
+      const events = rows.map((e) => ({ ...e, laws: byEvent.get(e.id) ?? [] }));
+      const relationOf = (e) => ["amends", "applies", "cites"].find((r) => e.laws.some((l) => l.relation === r && (!law || wanted.has(l.law))));
+      const acts = events.filter((e) => e.kind === "act");
+      const [info] = await query("SELECT value FROM info WHERE key = 'gazette_coverage'");
+      const collections = await query("SELECT * FROM sources WHERE id LIKE 'cgibs-%' ORDER BY id");
+      return {
+        targets, wanted, amends: acts.filter((e) => relationOf(e) === "amends"), applies: acts.filter((e) => relationOf(e) === "applies"),
+        others: acts.filter((e) => (law ? relationOf(e) === "cites" : !["amends", "applies"].includes(relationOf(e)))),
+        news: events.filter((e) => e.kind === "news"), gazette: JSON.parse(info?.value ?? "{}"), collections, sources: await sourcesFor([...wanted]),
       };
     },
 

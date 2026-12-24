@@ -14,4 +14,6 @@ amended_by: []
 
 # Decreto nº 33.327/2019 (ICMS regulation, Book I), art. 57-A
 
+NOTA: o art. 57-A acrescentado pelo inciso II do art. 1.º do Decreto n.º 35.314, de 2023 (DOE 27/02/2023), produzindo efeitos a partir da data de sua publicação.
+
 Art. 57-A. Aplica-se ao adicional do ICMS destinado ao FECOP, no que couber, o disposto na Seção III do Capítulo X do Título I do Livro Primeiro deste Decreto.

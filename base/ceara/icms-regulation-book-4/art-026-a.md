@@ -16,6 +16,8 @@ amended_by: []
 
 # Decreto nº 34.605/2022 (ICMS regulation, Book IV), art. 26-A
 
+Nota: o art. 26-A acrescentado pelo inciso II do art. 1.º do Decreto nº 36.818, de 2025 (DOE 02/09/2025), produzindo efeitos a partir da data de sua publicação.
+
 Art. 26-A. Ao receber informações financeiras sigilosas, o servidor fazendário deverá assinar “Termo de Recebimento e Resguardo de Sigilo de Informações Financeiras”, no qual constarão, no mínimo, os seguintes dados:
 
 I - identificação do servidor e de sua matrícula funcional;
@@ -23,5 +25,3 @@ I - identificação do servidor e de sua matrícula funcional;
 II - data do recebimento das informações a serem mantidas sob sigilo;
 
 III - identificação do sujeito passivo fiscalizado e do MAF a que se refira a ação fiscal na qual tenha ocorrido a solicitação de transferência das informações sigilosas.
-
-Nota: o art. 27 com nova redação determinada pelo inciso IX do art. 1.º do Decreto nº 35.974, de 2024 (DOE 02/05/2024), produzindo efeitos a partir de 1º de fevereiro de 2024.

@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { parse } from "yaml";
 import { readMap, readState, slug } from "../src/state.js";
+import { buildEvents, gazetteCoverage } from "./events.js";
 import { hashOf, rowidOf, splitText } from "./parts.js";
 import { SCHEMA } from "./schema.js";
 
@@ -132,6 +133,7 @@ export function buildIndex(root, published = []) {
   const now = new Set(docs.map((d) => d.id));
   const changed = docs.filter((d) => before.get(d.id)?.hash !== d.hash);
   const removed = published.filter((d) => !now.has(d.id));
+  const { laws, events } = buildEvents(map, checks, docs);
   const statements = [
     ...SCHEMA.map((sql) => [sql]),
     ...removed.flatMap((d) => removeStatements(d.id, d.parts)),
@@ -140,7 +142,14 @@ export function buildIndex(root, published = []) {
     ...amendmentRows(map, checks, docs).map((row) => ["INSERT OR IGNORE INTO amendments VALUES (?, ?, ?)", ...row]),
     ["DELETE FROM sources"],
     ...sourceRows(map, checks, docs).map((s) => ["INSERT INTO sources VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", s.id, s.name, s.applies_to, s.url, s.state, s.checked_at, JSON.stringify(s.pending), s.warning, s.documents]),
+    ["DELETE FROM known_laws"],
+    ...laws.map((l) => ["INSERT OR IGNORE INTO known_laws VALUES (?, ?, ?, ?, ?)", l.id, l.name, l.applies_to ?? null, l.url, l.watched ? 1 : 0]),
+    ["DELETE FROM events"],
+    ...events.map((e) => ["INSERT INTO events VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", e.id, e.date, e.title, e.url, e.doc, e.kind, e.origin, e.reviewed ? 1 : 0, e.summary ?? ""]),
+    ["DELETE FROM event_laws"],
+    ...events.flatMap((e) => [...e.relations].map(([law, r]) => ["INSERT INTO event_laws VALUES (?, ?, ?, ?)", e.id, law, r.relation, JSON.stringify([...r.articles])])),
     ["INSERT OR REPLACE INTO info VALUES (?, ?)", "gazette_read_until", checks.dou?.read_until ?? null],
+    ["INSERT OR REPLACE INTO info VALUES (?, ?)", "gazette_coverage", JSON.stringify(gazetteCoverage(checks))],
   ].map(([sql, ...params]) => ({ sql, params }));
   return { statements, documents: docs.length, changed: changed.length, removed: removed.length };
 }

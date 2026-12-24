@@ -78,3 +78,11 @@ test("the ISS service list becomes an annex", () => {
   assert.match(files.get("annex-01.md"), /Lista de serviços\n[\s\S]*1 – Serviços de informática/);
   assert.doesNotMatch(files.get("annex-01.md"), /Velho|FULANO/);
 });
+
+test("a note printed before an article goes to that article, and a repeal marks it", () => {
+  const { files } = convert(`<p>Art. 1º Um.</p><p>NOTA: o § 1º do art. 1.º com nova redação.</p><p>§ 1º Texto.</p><p>NOTA: o art. 2.º fica revogado pelo art. 1.º do Decreto n.º 9, de 2026.</p><p>Redação original:</p><p>Art. 2º Dois.</p><p>(NOTA: o art. 2-A foi declarado inconstitucional pelo STF)</p><p>Art. 2-A Dois A.</p><p>Nota: ver a instrução normativa.</p><p>CAPÍTULO II</p><p>DO RESTO</p><p>NOTA: o caput do art. 3.º com nova redação.</p><p>Art. 3º Três.</p>`, { id: "x", name: "X", url: "u" });
+  assert.match(files.get("art-001.md"), /repealed: false[\s\S]*nova redação[\s\S]*Texto\.\n$/);
+  assert.match(files.get("art-002.md"), /repealed: true[\s\S]*fica revogado[\s\S]*Redação original[\s\S]*Dois\.\n$/);
+  assert.match(files.get("art-002-a.md"), /repealed: false[\s\S]*inconstitucional[\s\S]*Dois A\.\n\nNota: ver/);
+  assert.match(files.get("art-003.md"), /caput do art\. 3\.º[\s\S]*Três/);
+});

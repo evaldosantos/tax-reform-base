@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkCitations, checkPages, contentResults, isOfficial, quoteExists, review, reviewWeb } from "../eval/check.js";
+import { checkCitations, checkPages, contentResults, isOfficial, quoteExists, review, reviewBoth, reviewWeb } from "../eval/check.js";
 
 const text = "> “Art. 5º O IBS também incide sobre as operações – inclusive brindes.\n\n§ 1º Aplica-se o disposto no art. 47.";
 
@@ -47,4 +47,11 @@ test("old reports give the content result, without the source check", () => {
   const section = (n, problem) => `\n## ${n}. P${n}?\n\n**Resultado:** X\n\n${problem}\n\n**Resposta do Claude:**\n\n- errada: isto é da resposta\n`;
   const results = contentResults(`# A\n${section(1, "- não citou a fonte esperada: a")}${section(2, "- errada: r")}${section(3, "")}`);
   assert.deepEqual([...results], [["P1?", true], ["P2?", false], ["P3?", true]]);
+});
+
+test("both together need the base, exact base quotes and the right content", () => {
+  const good = { question: {}, tools: [{ name: "mcp__tax-reform__search" }, { name: "WebSearch" }], output: { citations: [{ id: "a", quote: "q" }, { id: "https://www.planalto.gov.br/x", quote: "q" }] }, quoteProblems: [], pages: ["n"], judgement: { verdict: "certa" } };
+  assert.deepEqual([reviewBoth(good).ok, reviewBoth(good).official, reviewBoth(good).notes], [true, 1, ["n"]]);
+  assert.ok(!reviewBoth({ ...good, tools: [{ name: "WebSearch" }] }).ok);
+  assert.ok(!reviewBoth({ ...good, quoteProblems: ["x"] }).ok);
 });

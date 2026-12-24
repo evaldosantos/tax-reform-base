@@ -16,6 +16,8 @@ amended_by: []
 
 # Decreto nº 34.605/2022 (ICMS regulation, Book IV), art. 43-A
 
+Nota: o art. 43-A acrescentado pelo inciso VI do art. 1.º do Decreto nº 36.818, de 2025 (DOE 02/09/2025), produzindo efeitos a partir da data de sua publicação.
+
 Art. 43-A. Relativamente às diligências fiscais cadastrais realizadas no âmbito de ações fiscais relativas ao trânsito de mercadorias, bens, valores ou pessoas, o(a) servidor(a) fazendário(a) deverá providenciar a emissão do TOAF, que conterá, no mínimo, os seguintes dados:
 
 a) identificação do órgão local de lotação do(a) servidor(a) responsável pela fiscalização;

@@ -26,12 +26,12 @@ const detailNotes = (question, judgement) => (question.detail && judgement.missi
 
 export function review({ question, tools, output, quoteProblems, judgement }) {
   const cited = new Set(output.citations.map((c) => cleanId(c.id)));
-  const { documents = [], missing } = question;
-  const uncited = documents.filter((id) => !cited.has(id));
+  const { documents = [], missing, base_only } = question;
+  const uncited = documents.filter((ids) => !ids.split("|").some((id) => cited.has(id)));
   const problems = [
     ...(tools.length ? [] : ["não consultou o MCP"]),
-    ...(missing || output.citations.length ? [] : ["não citou nenhuma fonte"]),
-    ...uncited.map((id) => `não citou a fonte esperada: ${id}`),
+    ...(missing || base_only || output.citations.length ? [] : ["não citou nenhuma fonte"]),
+    ...uncited.map((id) => `não citou a fonte esperada: ${id.replaceAll("|", " ou ")}`),
     ...quoteProblems,
     ...contentProblems(judgement),
   ];
@@ -61,6 +61,13 @@ export async function checkPages(citations, readPage) {
 export function reviewWeb({ question, tools, output, pages, judgement }) {
   const problems = [...(tools.length ? [] : ["não pesquisou na web"]), ...contentProblems(judgement)];
   return { ok: problems.length === 0, problems, notes: [...detailNotes(question, judgement), ...pages], official: output.citations.filter((c) => isOfficial(c.id)).length };
+}
+
+export const isUrl = (id) => /^https?:\/\//.test(id.trim());
+
+export function reviewBoth({ question, tools, output, quoteProblems, pages, judgement }) {
+  const problems = [...(tools.some((t) => t.name.startsWith("mcp__")) ? [] : ["não consultou o MCP"]), ...quoteProblems, ...contentProblems(judgement)];
+  return { ok: problems.length === 0, problems, notes: [...detailNotes(question, judgement), ...pages], official: output.citations.filter((c) => isUrl(c.id) && isOfficial(c.id)).length };
 }
 
 export function contentResults(report) {

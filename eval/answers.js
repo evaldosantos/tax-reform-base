@@ -7,17 +7,22 @@ import { parseArgs } from "node:util";
 import { parse } from "yaml";
 import { createStore } from "../mcp/search.js";
 import { openIndex } from "../mcp/sqlite.js";
-import { checkCitations, checkPages, contentResults, review, reviewWeb } from "./check.js";
+import { checkCitations, checkPages, contentResults, isUrl, review, reviewBoth, reviewWeb } from "./check.js";
 import { readPage } from "./page.js";
 
-const { values: opts } = parseArgs({ options: { only: { type: "string" }, model: { type: "string", default: "sonnet" }, web: { type: "boolean", default: false } } });
+const { values: opts } = parseArgs({ options: { only: { type: "string" }, model: { type: "string", default: "sonnet" }, web: { type: "boolean", default: false }, both: { type: "boolean", default: false }, file: { type: "string" } } });
+const mode = opts.both ? "both" : opts.web ? "web" : "mcp";
 const root = fileURLToPath(new URL("..", import.meta.url));
 const workdir = mkdtempSync(join(tmpdir(), "eval-"));
 const SERVER = "tax-reform";
 const TIMEOUT_MS = 10 * 60_000;
 const WEB_TOOLS = ["WebSearch", "WebFetch"];
 
-const SOURCE = opts.web ? "endereço completo da página, começando com https" : "id do documento, como lc-214-2025/art-047";
+const SOURCE = {
+  mcp: "id do documento, como lc-214-2025/art-047",
+  web: "endereço completo da página, começando com https",
+  both: "id do documento, como lc-214-2025/art-047, para o que veio da base; endereço completo da página, começando com https, para o que veio da web",
+}[mode];
 const ANSWER = {
   type: "object",
   properties: {
@@ -48,9 +53,13 @@ const webPrompt = (question) => `${question}
 
 Pesquise na web e responda só com o que encontrar, de preferência em fontes oficiais. Hoje é ${new Date().toLocaleDateString("pt-BR")}. Para cada afirmação, cite o endereço da página e um trecho curto, copiado literalmente. Se não encontrar a informação, diga isso e não complete de memória.`;
 
+const bothPrompt = (question) => `${question}
+
+Use as ferramentas ${SERVER} e a busca na web, e responda só com o que encontrar nelas. Hoje é ${new Date().toLocaleDateString("pt-BR")}. Para cada afirmação, cite a fonte (o id do documento da base ou o endereço da página) e um trecho curto, copiado literalmente do texto, não dos rótulos da ferramenta. Se não encontrar a informação, diga isso e não complete de memória.`;
+
 const askPrompt = (question) => `${question}
 
-Responda só com o que encontrar nas ferramentas ${SERVER}. Para cada afirmação, cite o id do documento e um trecho curto, copiado literalmente. Se a informação não estiver na base, diga isso e não complete de memória.`;
+Responda só com o que encontrar nas ferramentas ${SERVER}. Para cada afirmação, cite o id do documento e um trecho curto, copiado literalmente do texto da norma, não dos rótulos da ferramenta. Se a informação não estiver na base, diga isso e não complete de memória.`;
 
 const judgePrompt = ({ question, answer: expected, detail, missing }, given) => `Compare a resposta dada com o gabarito.
 
@@ -87,7 +96,7 @@ function claude(prompt, schema, { tools = "", extra = [] } = {}) {
   });
 }
 
-const store = opts.web ? null : createStore(openIndex(root).query);
+const store = mode === "web" ? null : createStore(openIndex(root).query);
 async function textOf(id) {
   const first = await store.article({ id });
   if (!first) return null;
@@ -98,30 +107,59 @@ async function textOf(id) {
 
 const mcp = { extra: ["--mcp-config", JSON.stringify({ mcpServers: { [SERVER]: { type: "stdio", command: process.execPath, args: ["--no-warnings", join(root, "mcp/local.js")] } } }), "--allowedTools", `mcp__${SERVER}`] };
 const web = { tools: WEB_TOOLS.join(","), extra: ["--allowedTools", WEB_TOOLS.join(",")] };
+const both = { tools: web.tools, extra: [...mcp.extra.slice(0, 2), "--allowedTools", `mcp__${SERVER},${web.tools}`] };
+const MODES = {
+  mcp: { label: "MCP", lookups: "Consultas ao MCP", prompt: askPrompt, setup: mcp },
+  web: { label: "busca na web, sem o MCP", lookups: "Consultas à web", prompt: webPrompt, setup: web },
+  both: { label: "MCP e busca na web, juntos", lookups: "Consultas (MCP + web)", prompt: bothPrompt, setup: both },
+};
+const { label, lookups, prompt, setup } = MODES[mode];
 const wanted = opts.only?.split(",").map(Number);
-const questions = parse(readFileSync(new URL("questions.yml", import.meta.url), "utf8")).map((q, i) => ({ ...q, number: i + 1 })).filter((q) => (!wanted || wanted.includes(q.number)) && !(opts.web && q.missing));
+const questions = parse(readFileSync(opts.file ?? new URL("questions.yml", import.meta.url), "utf8")).map((q, i) => ({ ...q, number: i + 1 })).filter((q) => (!wanted || wanted.includes(q.number)) && !(mode !== "mcp" && (q.missing || q.base_only)));
 
 const started = new Date().toISOString();
 mkdirSync(new URL("results", import.meta.url), { recursive: true });
-const report = fileURLToPath(new URL(`results/${started.slice(0, 19).replace(/[:T]/g, "-")}${opts.web ? "-web" : ""}.md`, import.meta.url));
+const report = fileURLToPath(new URL(`results/${started.slice(0, 19).replace(/[:T]/g, "-")}${mode === "mcp" ? "" : `-${mode}`}.md`, import.meta.url));
 const rows = [];
 
-function lastMcpResults() {
+function lastResults(kind) {
   const folder = new URL("results/", import.meta.url);
-  const files = readdirSync(folder).filter((f) => /^[\d-]+\.md$/.test(f)).sort();
-  return new Map(files.flatMap((f) => [...contentResults(readFileSync(new URL(f, folder), "utf8"))]));
+  const name = kind === "mcp" ? /^[\d-]+\.md$/ : new RegExp(`^[\\d-]+-${kind}\\.md$`);
+  return new Map(readdirSync(folder).filter((f) => name.test(f)).sort().flatMap((f) => [...contentResults(readFileSync(new URL(f, folder), "utf8"))]));
 }
-const previous = opts.web ? lastMcpResults() : new Map();
+const previous = Object.fromEntries(Object.keys(MODES).filter((k) => k !== mode).map((k) => [k, lastResults(k)]));
+const result = (row, kind) => (kind === mode ? row.contentOk : previous[kind].get(row.question.question));
 const word = (ok) => (ok === undefined ? "sem teste" : ok ? "certa" : "falhou");
 
+function score() {
+  const tested = Object.keys(MODES).filter((k) => rows.some((r) => result(r, k) !== undefined));
+  const common = rows.filter((r) => tested.every((k) => result(r, k) !== undefined));
+  const names = { mcp: "MCP", web: "web", both: "juntos" };
+  return `Nas ${common.length} perguntas feitas a todos: ${tested.map((k) => `${names[k]} ${common.filter((r) => result(r, k)).length}`).join(", ")}.`;
+}
+
 function comparison() {
-  const both = rows.filter((r) => previous.has(r.question.question));
-  const lines = rows.map((r) => `| ${r.question.number} | ${r.question.question} | ${word(previous.get(r.question.question))} | ${word(r.ok)} | ${r.official} de ${r.output.citations.length} |`);
-  return `## Comparação\n\nSó o conteúdo, na última vez que cada pergunta foi feita ao MCP. Nas ${both.length} perguntas feitas aos dois: MCP ${both.filter((r) => previous.get(r.question.question)).length}, web ${both.filter((r) => r.ok).length}.\n\n| Nº | Pergunta | MCP | Web | Fontes oficiais na web |\n| --- | --- | --- | --- | --- |\n${lines.join("\n")}\n\n`;
+  const table = rows.map((r) => `| ${r.question.number} | ${r.question.question} | ${word(result(r, "mcp"))} | ${word(result(r, "web"))} | ${word(result(r, "both"))} | ${r.official} de ${r.output.citations.filter((c) => isUrl(c.id)).length} |`);
+  return `## Comparação\n\nSó o conteúdo, na última vez que cada pergunta foi feita de cada jeito. ${score()}\n\n| Nº | Pergunta | MCP | Web | Juntos | Fontes oficiais na web |\n| --- | --- | --- | --- | --- | --- |\n${table.join("\n")}\n\n`;
+}
+
+const byKind = (tools) => {
+  const base = tools.filter((t) => t.name.startsWith("mcp__")).length;
+  return mode === "both" ? `${base} + ${tools.length - base}` : tools.length;
+};
+
+async function reviewed(question, tools, output) {
+  const urls = mode === "web" ? output.citations : mode === "both" ? output.citations.filter((c) => isUrl(c.id)) : [];
+  const ids = output.citations.filter((c) => !urls.includes(c));
+  const pages = await checkPages(urls, readPage);
+  const quoteProblems = mode === "web" ? [] : await checkCitations(ids, textOf);
+  const { output: judgement } = await claude(judgePrompt(question, output.answer), JUDGEMENT);
+  const contentOk = judgement.verdict === "certa" && !judgement.opening_contradicts;
+  return { contentOk, ...{ mcp: review, web: reviewWeb, both: reviewBoth }[mode]({ question, tools, output, pages, quoteProblems, judgement }) };
 }
 
 function save() {
-  const summary = rows.map((r) => `| ${r.question.number} | ${r.question.question} | ${r.ok ? "OK" : "FALHOU"} | ${r.tools.length} |`);
+  const summary = rows.map((r) => `| ${r.question.number} | ${r.question.question} | ${r.ok ? "OK" : "FALHOU"} | ${byKind(r.tools)} |`);
   const details = rows.map((r) => [
     `## ${r.question.number}. ${r.question.question}`,
     `**Resultado:** ${r.ok ? "OK" : "FALHOU"}`,
@@ -132,17 +170,15 @@ function save() {
     `**Gabarito:** ${r.question.answer}`,
     ...(r.question.detail ? [`**Detalhe, não obrigatório:** ${r.question.detail}`] : []),
   ].join("\n\n"));
-  writeFileSync(report, `# Avaliação de ${started.slice(0, 10)}\n\nModelo: ${opts.model}. Fonte: ${opts.web ? "busca na web, sem o MCP" : "MCP"}. Aprovadas: ${rows.filter((r) => r.ok).length} de ${rows.length}.\n\n| Nº | Pergunta | Resultado | ${opts.web ? "Consultas à web" : "Consultas ao MCP"} |\n| --- | --- | --- | --- |\n${summary.join("\n")}\n\n${opts.web ? comparison() : ""}${details.join("\n\n")}\n`);
+  writeFileSync(report, `# Avaliação de ${started.slice(0, 10)}\n\nModelo: ${opts.model}. Fonte: ${label}. Aprovadas: ${rows.filter((r) => r.ok).length} de ${rows.length}.\n\n| Nº | Pergunta | Resultado | ${lookups} |\n| --- | --- | --- | --- |\n${summary.join("\n")}\n\n${mode === "mcp" ? "" : comparison()}${details.join("\n\n")}\n`);
 }
 
 let stopped = false;
 for (const question of questions) {
   console.log(`...    ${String(question.number).padStart(2)}. perguntando ao Claude`);
   try {
-    const { output, tools } = await claude((opts.web ? webPrompt : askPrompt)(question.question), ANSWER, opts.web ? web : mcp);
-    const quotes = await (opts.web ? checkPages(output.citations, readPage) : checkCitations(output.citations, textOf));
-    const { output: judgement } = await claude(judgePrompt(question, output.answer), JUDGEMENT);
-    const row = { question, output, tools, ...(opts.web ? reviewWeb({ question, tools, output, pages: quotes, judgement }) : review({ question, tools, output, quoteProblems: quotes, judgement })) };
+    const { output, tools } = await claude(prompt(question.question), ANSWER, setup);
+    const row = { question, output, tools, ...(await reviewed(question, tools, output)) };
     rows.push(row);
     save();
     console.log(`${row.ok ? "OK    " : "FALHOU"} ${String(question.number).padStart(2)}. ${question.question}`);
@@ -154,9 +190,6 @@ for (const question of questions) {
     break;
   }
 }
-if (opts.web && rows.length) {
-  const both = rows.filter((r) => previous.has(r.question.question));
-  console.log(`\nNas ${both.length} perguntas feitas aos dois: MCP ${both.filter((r) => previous.get(r.question.question)).length}, web ${both.filter((r) => r.ok).length}.`);
-}
+if (mode !== "mcp" && rows.length) console.log(`\n${score()}`);
 if (rows.length) console.log(`\n${rows.filter((r) => r.ok).length} de ${rows.length} aprovadas. Relatório: ${report}`);
 process.exit(stopped || rows.some((r) => !r.ok) ? 1 : 0);
