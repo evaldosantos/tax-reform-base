@@ -657,7 +657,7 @@
   },
   "ceara/icms-lei-18665-2023": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T13:55:55.939Z",
+    "checked_at": "2026-12-28T20:20:59.465Z",
     "changed_at": "2026-12-24T13:55:41.285Z",
     "awaiting_review": 0,
     "articles": 198,
@@ -671,7 +671,7 @@
   },
   "ceara/icms-regulation-book-1": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T13:55:59.293Z",
+    "checked_at": "2026-12-28T20:21:08.023Z",
     "changed_at": "2026-12-24T13:55:44.866Z",
     "awaiting_review": 0,
     "articles": 113,
@@ -688,7 +688,7 @@
   },
   "ceara/icms-regulation-book-4": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T13:56:00.001Z",
+    "checked_at": "2026-12-28T20:21:10.019Z",
     "changed_at": "2026-12-24T13:55:45.563Z",
     "awaiting_review": 0,
     "articles": 195,
@@ -704,7 +704,7 @@
   },
   "ceara/fdi-lei-10367-1979": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T13:56:00.136Z",
+    "checked_at": "2026-12-28T20:21:13.217Z",
     "changed_at": "2026-12-23T19:13:25.448Z",
     "awaiting_review": 0,
     "articles": 12,
@@ -718,7 +718,7 @@
   },
   "ceara/fdi-decreto-34508-2022": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T13:56:00.598Z",
+    "checked_at": "2026-12-28T20:21:15.970Z",
     "changed_at": "2026-12-24T13:55:46.164Z",
     "awaiting_review": 0,
     "articles": 67,
@@ -734,7 +734,7 @@
   },
   "rmf/fortaleza-code": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T12:19:16.578Z",
+    "checked_at": "2026-12-28T20:21:19.146Z",
     "changed_at": "2026-12-23T19:13:30.806Z",
     "awaiting_review": 0,
     "articles": 411,
@@ -753,7 +753,7 @@
   },
   "rmf/fortaleza-regulation": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T12:19:21.422Z",
+    "checked_at": "2026-12-28T20:21:24.269Z",
     "changed_at": "2026-12-23T19:13:36.203Z",
     "awaiting_review": 0,
     "articles": 994,
@@ -772,7 +772,7 @@
   },
   "rmf/caucaia": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T12:19:24.828Z",
+    "checked_at": "2026-12-28T20:21:29.204Z",
     "changed_at": "2026-12-23T19:13:41.719Z",
     "awaiting_review": 0,
     "articles": 336,
@@ -792,7 +792,7 @@
   },
   "rmf/aquiraz": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T12:19:26.105Z",
+    "checked_at": "2026-12-28T20:21:30.970Z",
     "changed_at": "2026-12-23T19:13:43.556Z",
     "awaiting_review": 0,
     "articles": 258,
@@ -813,7 +813,7 @@
   },
   "rmf/eusebio": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T12:19:30.115Z",
+    "checked_at": "2026-12-28T20:21:34.731Z",
     "changed_at": "2026-12-23T19:13:47.911Z",
     "awaiting_review": 0,
     "articles": 319,
@@ -829,7 +829,7 @@
   },
   "rmf/sao-goncalo-do-amarante": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T12:19:32.765Z",
+    "checked_at": "2026-12-28T20:21:37.087Z",
     "changed_at": "2026-12-23T19:13:50.501Z",
     "awaiting_review": 0,
     "articles": 352,
@@ -852,7 +852,7 @@
   },
   "rmf/horizonte": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-24T12:19:35.976Z",
+    "checked_at": "2026-12-28T20:21:39.674Z",
     "changed_at": "2026-12-23T19:13:53.597Z",
     "awaiting_review": 0,
     "articles": 109,
