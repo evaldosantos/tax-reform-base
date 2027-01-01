@@ -1,7 +1,7 @@
 {
   "ec-132-2023": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:20.665Z",
+    "checked_at": "2027-01-01T17:28:17.722Z",
     "changed_at": "2026-12-23T19:10:14.610Z",
     "awaiting_review": 0,
     "articles": 23,
@@ -15,7 +15,7 @@
   },
   "lc-214-2025": {
     "status": "amended, awaiting consolidation",
-    "checked_at": "2026-12-31T17:15:31.037Z",
+    "checked_at": "2027-01-01T17:28:28.222Z",
     "changed_at": "2026-12-23T19:10:24.360Z",
     "awaiting_review": 0,
     "articles": 580,
@@ -34,7 +34,7 @@
   },
   "lc-227-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:34.416Z",
+    "checked_at": "2027-01-01T17:28:31.339Z",
     "changed_at": "2026-12-23T19:10:27.249Z",
     "awaiting_review": 0,
     "articles": 182,
@@ -48,8 +48,8 @@
   },
   "lc-235-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:35.354Z",
-    "changed_at": "2026-12-31T17:15:35.354Z",
+    "checked_at": "2027-01-01T17:28:32.673Z",
+    "changed_at": "2027-01-01T17:28:32.673Z",
     "awaiting_review": 1,
     "articles": 17,
     "annexes": 0,
@@ -67,7 +67,7 @@
   },
   "lc-242-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:35.551Z",
+    "checked_at": "2027-01-01T17:28:32.861Z",
     "changed_at": "2026-12-29T17:18:39.206Z",
     "awaiting_review": 0,
     "articles": 8,
@@ -81,7 +81,7 @@
   },
   "decreto-12955-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:41.351Z",
+    "checked_at": "2027-01-01T17:28:38.138Z",
     "changed_at": "2026-12-23T19:10:33.456Z",
     "awaiting_review": 0,
     "articles": 633,
@@ -99,7 +99,7 @@
   },
   "decreto-13075-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:42.281Z",
+    "checked_at": "2027-01-01T17:28:39.156Z",
     "changed_at": "2026-12-23T19:10:34.331Z",
     "awaiting_review": 0,
     "articles": 2,
@@ -113,7 +113,7 @@
   },
   "decreto-13194-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:42.687Z",
+    "checked_at": "2027-01-01T17:28:39.532Z",
     "changed_at": "2026-12-23T19:10:35.880Z",
     "awaiting_review": 0,
     "articles": 3,
@@ -127,7 +127,7 @@
   },
   "mp-1399-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:43.837Z",
+    "checked_at": "2027-01-01T17:28:40.587Z",
     "changed_at": "2026-12-23T19:10:38.370Z",
     "awaiting_review": 0,
     "articles": 19,
@@ -141,7 +141,7 @@
   },
   "lc-123-2006": {
     "status": "amended, awaiting consolidation",
-    "checked_at": "2026-12-31T17:15:47.430Z",
+    "checked_at": "2027-01-01T17:28:43.726Z",
     "changed_at": "2026-12-23T19:10:41.807Z",
     "awaiting_review": 0,
     "articles": 134,
@@ -168,7 +168,7 @@
     "not_in_map": []
   },
   "cgibs-regulations": {
-    "checked_at": "2026-12-31T17:15:52.936Z",
+    "checked_at": "2027-01-01T17:28:47.574Z",
     "awaiting_review": 0,
     "acts": {
       "resolucao-cgibs-6-2026": {
@@ -202,7 +202,7 @@
     }
   },
   "cgibs-joint-acts": {
-    "checked_at": "2026-12-31T17:16:10.554Z",
+    "checked_at": "2027-01-01T17:29:00.309Z",
     "awaiting_review": 45,
     "acts": {
       "ato-conjunto-rfb-cgibs-1-2025": {
@@ -464,7 +464,7 @@
     }
   },
   "cgibs-technical-acts": {
-    "checked_at": "2026-12-31T17:16:15.342Z",
+    "checked_at": "2027-01-01T17:29:06.781Z",
     "awaiting_review": 2,
     "acts": {
       "ato-tecnico-conjunto-rfb-cgibs-1-2026": {
@@ -630,8 +630,8 @@
     }
   },
   "cgibs-joint-ordinances": {
-    "checked_at": "2026-12-31T17:16:16.502Z",
-    "awaiting_review": 0,
+    "checked_at": "2027-01-01T17:29:11.854Z",
+    "awaiting_review": 4,
     "acts": {
       "portaria-conjunta-mf-cgibs-7-2026": {
         "name": "PORTARIA CONJUNTA MF/CGIBS Nº 7, DE 30 DE ABRIL DE 2026",
@@ -648,11 +648,27 @@
         "warnings": [
           "4 rows in columns: check the tables against the original PDF"
         ]
+      },
+      "portaria-conjunta-mf-cgibs-19-2026": {
+        "name": "PORTARIA CONJUNTA MF/CGIBS Nº 19, DE 31 DE DEZEMBRO DE 2026",
+        "url": "https://cgibs.gov.br/upload/arquivos/202612/31222427-portaria-conjunta-mf-cgibs-n-19-261231-221304.pdf",
+        "articles": 2,
+        "warnings": [
+          "121 rows in columns: check the tables against the original PDF"
+        ]
+      },
+      "portaria-conjunta-mf-cgibs-20-2026": {
+        "name": "PORTARIA CONJUNTA MF/CGIBS Nº 20, DE 31 DE DEZEMBRO DE 2026",
+        "url": "https://cgibs.gov.br/upload/arquivos/202612/31221917-portaria-conjunta-mf-cgibs-n-20-261231-221317.pdf",
+        "articles": 2,
+        "warnings": [
+          "1349 rows in columns: check the tables against the original PDF"
+        ]
       }
     }
   },
   "news-cgibs": {
-    "checked_at": "2026-12-31T17:16:23.720Z",
+    "checked_at": "2027-01-01T17:29:19.776Z",
     "seen": [
       "https://cgibs.gov.br/mni",
       "https://cgibs.gov.br/comite-gestor-do-ibs-publica-portaria-e-instala-comissao-de-etica-formada-por-conselheiros",
@@ -661,12 +677,13 @@
       "https://cgibs.gov.br/comite-gestor-do-ibs-e-receita-federal-emitem-comunicado-conjunto-sobre-adiamento-da-reforma-tributaria",
       "https://cgibs.gov.br/receita-federal-e-comite-gestor-do-ibs-anunciam-implementacao-gradual-do-split-payment-a-partir-de-2027",
       "https://cgibs.gov.br/brasil-instala-comite-que-vai-unificar-a-interpretacao-dos-novos-tributos-em-todo-o-pais-na-reforma",
-      "https://cgibs.gov.br/receita-federal-e-comite-gestor-prorrogam-programa-que-protege-e-orienta-contribuintes-na-adaptacao-a-reforma-tributaria"
+      "https://cgibs.gov.br/receita-federal-e-comite-gestor-prorrogam-programa-que-protege-e-orienta-contribuintes-na-adaptacao-a-reforma-tributaria",
+      "https://cgibs.gov.br/dere-producao-beta-recebe-os-eventos-transacionais-em-1-de-janeiro-e-documentacao-tecnica-chega-a-versao-1-4-1"
     ]
   },
   "lc-239-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:35.749Z",
+    "checked_at": "2027-01-01T17:28:33.044Z",
     "changed_at": "2026-12-23T19:10:28.301Z",
     "awaiting_review": 0,
     "articles": 15,
@@ -680,7 +697,7 @@
   },
   "decreto-13133-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:42.876Z",
+    "checked_at": "2027-01-01T17:28:39.707Z",
     "changed_at": "2026-12-23T19:10:36.741Z",
     "awaiting_review": 0,
     "articles": 4,
@@ -694,7 +711,7 @@
   },
   "lc-216-2025": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:47.623Z",
+    "checked_at": "2027-01-01T17:28:43.905Z",
     "changed_at": "2026-12-23T19:10:42.671Z",
     "awaiting_review": 0,
     "articles": 8,
@@ -708,7 +725,7 @@
   },
   "lc-238-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:47.815Z",
+    "checked_at": "2027-01-01T17:28:44.086Z",
     "changed_at": "2026-12-23T19:10:43.369Z",
     "awaiting_review": 0,
     "articles": 10,
@@ -951,7 +968,7 @@
     "needs_ocr": true
   },
   "dou": {
-    "read_until": "2026-12-31",
+    "read_until": "2027-01-01",
     "days": {
       "2026-12-08": {
         "editions": 2,
@@ -1060,15 +1077,18 @@
       },
       "2026-12-31": {
         "editions": 2,
-        "articles": 575,
-        "matched": 0
+        "articles": 681,
+        "matched": 3
+      },
+      "2027-01-01": {
+        "editions": 0
       }
     },
-    "checked_at": "2026-12-31T17:16:40.338Z"
+    "checked_at": "2027-01-01T17:30:02.216Z"
   },
   "lc-87-1996": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:48.417Z",
+    "checked_at": "2027-01-01T17:28:44.640Z",
     "changed_at": "2026-12-23T19:30:29.164Z",
     "awaiting_review": 0,
     "articles": 40,
@@ -1094,7 +1114,7 @@
   },
   "lc-116-2003": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:48.630Z",
+    "checked_at": "2027-01-01T17:28:44.833Z",
     "changed_at": "2026-12-23T19:30:29.319Z",
     "awaiting_review": 0,
     "articles": 12,
@@ -1116,7 +1136,7 @@
   },
   "lei-10637-2002": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:49.060Z",
+    "checked_at": "2027-01-01T17:28:45.223Z",
     "changed_at": "2026-12-23T19:30:29.618Z",
     "awaiting_review": 0,
     "articles": 67,
@@ -1166,7 +1186,7 @@
   },
   "lei-10833-2003": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:50.072Z",
+    "checked_at": "2027-01-01T17:28:46.164Z",
     "changed_at": "2026-12-23T19:30:30.348Z",
     "awaiting_review": 0,
     "articles": 114,
@@ -1221,7 +1241,7 @@
   },
   "lei-15588-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:44.441Z",
+    "checked_at": "2027-01-01T17:28:41.134Z",
     "changed_at": "2026-12-23T23:42:57.610Z",
     "awaiting_review": 0,
     "articles": 40,
@@ -1235,7 +1255,7 @@
   },
   "decreto-13140-2026": {
     "status": "no pending amendment on the page",
-    "checked_at": "2026-12-31T17:15:43.064Z",
+    "checked_at": "2027-01-01T17:28:39.881Z",
     "changed_at": "2026-12-24T13:52:33.331Z",
     "awaiting_review": 0,
     "articles": 3,
