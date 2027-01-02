@@ -11,6 +11,7 @@ amended_by:
   - "Lei Complementar nº 155/2016"
   - "Lei Complementar nº 147/2014"
   - "Lei Complementar nº 167/2019"
+  - "Lei Complementar nº 227/2026"
   - "Lei Complementar nº 154/2016"
 related:
   - "lc-214-2025/art-517"
@@ -87,7 +88,7 @@ III - produzirá efeitos a partir da data do início de atividade desde que exer
 
 § 7º O desenquadramento mediante comunicação do MEI à Secretaria da Receita Federal do Brasil - RFB dar-se-á:
 
-I - por opção, que deverá ser efetuada no início do ano-calendário, na forma disciplinada pelo Comitê Gestor, produzindo efeitos a partir de 1 de janeiro do ano-calendário da comunicação;
+I - por opção, que deverá ser efetuada até 31 de dezembro do ano-calendário, na forma disciplinada pelo Comitê Gestor, produzindo efeitos a partir de 1º de janeiro do ano-calendário subsequente ao da comunicação; (Redação dada pela Lei Complementar nº 227, de 2026) Produção de efeitos
 
 II - obrigatoriamente, quando o MEI incorrer em alguma das situações previstas no § 4 deste artigo, devendo a comunicação ser efetuada até o último dia útil do mês subseqüente àquele em que ocorrida a situação de vedação, produzindo efeitos a partir do mês subseqüente ao da ocorrência da situação impeditiva;
 
